@@ -31,6 +31,8 @@ body{margin:0;background:var(--bg);color:var(--ink);
   font-size:var(--fs);line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
+/* 文中連結加底線，唔好只靠顏色分辨（WCAG 1.4.1） */
+main :is(p,li,td,dd,div.next) a:not([class]){text-decoration:underline;text-underline-offset:2px}
 h1,h2,h3,h4{font-family:var(--mk-sans);letter-spacing:-.015em;line-height:1.25;margin:0;font-weight:600}
 b,strong{font-weight:600;color:var(--ink)}
 .wrap{max-width:calc(1320px + 2 * var(--mk-gutter));margin:0 auto;padding:0 var(--mk-gutter)}
@@ -96,7 +98,7 @@ h3.block{font-size:21px;margin:44px 0 14px}
 .jstep{position:relative;padding-right:10px}
 .jdot{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px;position:relative;z-index:1;font-variant-numeric:tabular-nums;border:1px solid var(--accent);background:var(--card);color:var(--accent)}
 .jstep.solid .jdot{background:var(--accent);color:var(--accent-ink)}
-.jstep h4{font-size:15px;margin-top:12px}
+.jstep h3{font-size:15px!important;margin-top:12px!important;margin-bottom:0!important}
 .jstep p{font-size:13px;color:var(--muted);margin:4px 0 0;line-height:1.45}
 .phases{display:grid;grid-template-columns:4fr 2fr 2fr;margin-top:18px;font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.04em}
 .phases div{border-top:2px solid var(--line2);padding-top:6px;margin-right:10px}
@@ -149,7 +151,7 @@ table.txt th:first-child{width:22%}
 .steps>li:after{content:"";position:absolute;left:17.5px;top:42px;bottom:6px;width:1px;background:var(--line2)}
 .steps>li:last-child{padding-bottom:0}
 .steps>li:last-child:after{display:none}
-.steps h4{font-size:18px;padding-top:5px}
+.steps h3{font-size:18px;padding-top:5px;margin:0}
 .steps p{margin:6px 0 0;color:var(--ink2)}
 .steps .meta{display:inline-block;margin-top:10px;font-size:13px;color:var(--muted);border:1px solid var(--line2);padding:2px 9px;border-radius:6px}
 
@@ -160,7 +162,7 @@ table.txt th:first-child{width:22%}
 .rt-row .when{padding:20px 22px;background:var(--panel);font-weight:600;font-size:16px}
 .rt-row .when small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
 .rt-row .what{padding:20px 24px}
-.rt-row .what h4{font-size:17px;margin-bottom:4px}
+.rt-row .what h3{font-size:17px;margin-bottom:4px}
 .rt-row .what p{margin:0;color:var(--ink2)}
 
 /* tier ladder */
@@ -474,7 +476,7 @@ mark{background:linear-gradient(transparent 52%,#ffe17a 52%);color:inherit;paddi
   .steps>li{padding:0 0 10px 44px}
   .steps>li:before{width:28px;height:28px;font-size:10pt}
   .steps>li:after{display:none}
-  .steps h4{font-size:10.5pt;padding-top:3px}
+  .steps h3{font-size:10.5pt;padding-top:3px}
   .steps .meta{margin-top:4px}
   /* 常見問題兩欄 */
   .faq{columns:2;column-gap:14px;border:0;background:none;overflow:visible}
@@ -583,7 +585,7 @@ mark{background:linear-gradient(transparent 52%,#ffe17a 52%);color:inherit;paddi
 .mk-sub{display:block;margin-top:2px;color:inherit;font-size:12px;font-weight:500;letter-spacing:0;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mk-header .mk-title,.mk-header .mk-name{color:#fff}
 .mk-header .mk-sub{color:#C9DDD8;opacity:1}
-/* 分頁掣／導覽：每粒加 .mk-tab 同 .mk-cat-N（或者自己設 --c、--c-ink）；選中用 .on／.active／aria-selected／aria-pressed／aria-current */
+/* 分頁掣／導覽：每粒加 .mk-tab 同 .mk-cat-N（或者自己設 --c、--c-ink）；選中嗰粒加 aria-current="page"（無障礙標準寫法；舊工具嘅 .on／.active／aria-selected／aria-pressed 樣式照支援） */
 .mk-tabs{--c:var(--mk-brand);--c-ink:var(--mk-brand-ink);display:flex;align-items:center;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
 .mk-tabs::-webkit-scrollbar{display:none}
 .mk-tab{display:inline-flex;align-items:center;gap:6px;flex:none;padding:6px 10px;border:0;border-radius:999px;background:none;color:#D7E7E3;font-family:var(--mk-sans);font-size:14px;font-weight:500;line-height:1.4;white-space:nowrap;text-decoration:none;cursor:pointer;box-shadow:none}
@@ -692,6 +694,15 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
 .mk-ic-shopping-cart{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3Cpath d='M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3Cpath d='M17 17h-11v-14h-2'/%3E%3Cpath d='M6 5l14 1l-1 7h-13'/%3E%3C/svg%3E")}
 .mk-ic-thumb-up{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3'/%3E%3C/svg%3E")}
 .mk-ic-chart-line{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19l16 0'/%3E%3Cpath d='M4 15l4 -6l4 2l4 -5l4 4'/%3E%3C/svg%3E")}
+/* ---- 無障礙（2026 年 12 月，WCAG 2.1 AA） ---- */
+/* 頁頭工具名可以係 <h1 class="mk-name">（內容冇 <h1> 嘅工具），樣式同 <span> 一樣 */
+:where(h1).mk-name{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit;color:inherit;letter-spacing:inherit}
+/* 鍵盤 focus：掣、連結、可捲動框等用 2px 深綠外框；深色頁頭／頁尾入面用白色 */
+:focus-visible{outline:2px solid var(--mk-brand-ink);outline-offset:2px}
+.mk-header :focus-visible,.mk-footer :focus-visible{outline-color:#fff}
+.mk-tabs :focus-visible{outline-offset:-2px} /* 分頁列會左右捲動（overflow），外框畫入面先唔會被切走 */
+/* 輸入欄、下拉選單：唔用外框，邊轉宏利綠再加一圈內邊（共 2px，喺框入面，唔算陰影） */
+:where(input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=file]),select,textarea):focus{outline:none;border-color:var(--mk-brand);box-shadow:inset 0 0 0 1px var(--mk-brand)}
 /* ===== MKPA 統一標準 完 ===== */
 /* 平板同手機：導覽落第二行（跟 MKPA 標準頁頭） */
 @media (max-width:1023px){.bar .brand{flex:1;min-width:0}}
@@ -839,14 +850,14 @@ section.ph + section:not(.ph){padding-top:72px}
   <div class="sec-head"><div class="sec-no">00 總覽</div><div><h2>由申請到長住的八個階段</h2><p>上樓之後仍要定期申報，確保公屋資源留給有需要的家庭。</p></div></div>
   <div class="card">
     <div class="journey">
-      <div class="jstep pa"><div class="jdot">1</div><h4>遞交申請</h4><p>免費，網上或紙本</p></div>
-      <div class="jstep pa"><div class="jdot">2</div><h4>初步審核</h4><p>獲登記及申請編號</p></div>
-      <div class="jstep pa"><div class="jdot">3</div><h4>輪候</h4><p>資料有變須通知</p></div>
-      <div class="jstep pa"><div class="jdot">4</div><h4>詳細資格審查</h4><p>面見，重新核實</p></div>
-      <div class="jstep pb"><div class="jdot">5</div><h4>配屋</h4><p>最多三次編配</p></div>
-      <div class="jstep pb"><div class="jdot">6</div><h4>簽約入伙</h4><p>簽租約，收鎖匙</p></div>
-      <div class="jstep pc"><div class="jdot">7</div><h4>每兩年申報</h4><p>居住情況及物業</p></div>
-      <div class="jstep pc"><div class="jdot">8</div><h4>住滿 10 年</h4><p>加報入息及資產</p></div>
+      <div class="jstep pa"><div class="jdot">1</div><h3>遞交申請</h3><p>免費，網上或紙本</p></div>
+      <div class="jstep pa"><div class="jdot">2</div><h3>初步審核</h3><p>獲登記及申請編號</p></div>
+      <div class="jstep pa"><div class="jdot">3</div><h3>輪候</h3><p>資料有變須通知</p></div>
+      <div class="jstep pa"><div class="jdot">4</div><h3>詳細資格審查</h3><p>面見，重新核實</p></div>
+      <div class="jstep pb"><div class="jdot">5</div><h3>配屋</h3><p>最多三次編配</p></div>
+      <div class="jstep pb"><div class="jdot">6</div><h3>簽約入伙</h3><p>簽租約，收鎖匙</p></div>
+      <div class="jstep pc"><div class="jdot">7</div><h3>每兩年申報</h3><p>居住情況及物業</p></div>
+      <div class="jstep pc"><div class="jdot">8</div><h3>住滿 10 年</h3><p>加報入息及資產</p></div>
     </div>
     <div class="phases"><div>申請及輪候</div><div>上樓</div><div>租住期定期審查</div></div>
   </div>
@@ -927,19 +938,19 @@ section.ph + section:not(.ph){padding-top:72px}
 
   <div class="card">
     <ol class="steps">
-      <li><h4>填寫及遞交申請表</h4>
+      <li><h3>填寫及遞交申請表</h3>
         <p>網上或紙本（表格 HD300C）。填妥後連同所有證明文件及聲明書，三個月內一併交回房屋署申請分組。<mark>所有空白欄位須填「0」或「無」</mark>，否則會被退回。</p>
         <span class="meta">費用全免</span></li>
-      <li><h4>初步審核及登記</h4>
+      <li><h3>初步審核及登記</h3>
         <p>房屋署發出收件確認，按收件日期審核。符合資格者獲登記並獲發申請編號，輪候時間由登記日起計。</p></li>
-      <li><h4>輪候期間</h4>
+      <li><h3>輪候期間</h3>
         <p>地址、家庭成員、婚姻狀況、入息或資產有變，須<b>書面通知</b>房屋署。<span class="key">入息資產超出限額或購買香港住宅物業，須即時通知。</span>可在房委會網站查看審查及配屋進度。</p></li>
-      <li><h4>詳細資格審查</h4>
+      <li><h3>詳細資格審查</h3>
         <p>接近配屋時，房屋署會約見申請者及家庭成員，再次核實所有入息、資產及資料，並重新簽署聲明。<span class="key">不依約出席又沒有事先通知，申請會被視作撤回。</span>房屋署一般於集齊文件後約兩個月內通知是否符合編配資格。</p>
         <span class="meta">申報要求見下一部分</span></li>
-      <li><h4>配屋</h4>
+      <li><h3>配屋</h3>
         <p>一般申請者最多有三次編配機會；<span class="key">三次都拒絕而無「可被接納」的理由，申請會被取消，並須於取消日期一年後才可再申請。</span></p></li>
-      <li><h4>簽約及入伙</h4>
+      <li><h3>簽約及入伙</h3>
         <p>到屋邨辦事處簽訂租約、繳交按金及租金、領取鎖匙。租約要求在開始後<mark>一個月內遷入</mark>，並經常持續居住。</p></li>
     </ol>
   </div>
@@ -1076,13 +1087,13 @@ section.ph + section:not(.ph){padding-top:72px}
 
   <div class="rt">
     <div class="rt-row"><div class="when">入住第 2 至 10 年<small>每兩年一次</small></div>
-      <div class="what"><h4>居住情況 ＋ 是否擁有香港住宅物業</h4><p>自 2023 年 10 月起，所有租戶由入住開始每兩年申報。全長者戶只申報居住情況。</p></div></div>
+      <div class="what"><h3>居住情況 ＋ 是否擁有香港住宅物業</h3><p>自 2023 年 10 月起，所有租戶由入住開始每兩年申報。全長者戶只申報居住情況。</p></div></div>
     <div class="rt-row"><div class="when">住滿 10 年後<small>每兩年一次</small></div>
-      <div class="what"><h4>富戶申報：入息 ＋ 資產 ＋ 住宅物業 ＋ 居住情況</h4><p>按結果繳正常租金、額外租金或須遷出。經「批出新租約政策」或「公屋租約事務管理政策」獲批的住戶，不論年期都須每兩年申報。</p></div></div>
+      <div class="what"><h3>富戶申報：入息 ＋ 資產 ＋ 住宅物業 ＋ 居住情況</h3><p>按結果繳正常租金、額外租金或須遷出。經「批出新租約政策」或「公屋租約事務管理政策」獲批的住戶，不論年期都須每兩年申報。</p></div></div>
     <div class="rt-row"><div class="when">隨時<small>購買物業時</small></div>
-      <div class="what"><h4><span class="key">簽署買賣協議後一個月內申報</span></h4><p>包括臨時協議；交易日期有變須即時通知。</p></div></div>
+      <div class="what"><h3><span class="key">簽署買賣協議後一個月內申報</span></h3><p>包括臨時協議；交易日期有變須即時通知。</p></div></div>
     <div class="rt-row"><div class="when">持續<small>整個租住期</small></div>
-      <div class="what"><h4>房委會核查</h4><p>與土地註冊處核對物業紀錄，並隨機抽查申報資料。</p></div></div>
+      <div class="what"><h3>房委會核查</h3><p>與土地註冊處核對物業紀錄，並隨機抽查申報資料。</p></div></div>
   </div>
 
   <div class="grid2" style="margin-top:16px">
@@ -1142,10 +1153,10 @@ section.ph + section:not(.ph){padding-top:72px}
 <section id="tools" class="ph c7">
   <div class="sec-head"><div class="sec-no">07 計算</div><div><h2>快速初步評估</h2><p>只供參考，最終以房委會審核為準。</p></div></div>
   <div class="card">
-    <div class="seg" role="tablist">
-      <button class="on" data-pane="p1">申請資格</button>
-      <button data-pane="p2">現有租戶富戶評估</button>
-      <button data-pane="p3">單身人士計分</button>
+    <div class="seg" role="group" aria-label="計算項目">
+      <button type="button" class="on" data-pane="p1" aria-pressed="true">申請資格</button>
+      <button type="button" data-pane="p2" aria-pressed="false">現有租戶富戶評估</button>
+      <button type="button" data-pane="p3" aria-pressed="false">單身人士計分</button>
     </div>
 
     <div class="pane on" id="p1">
@@ -1304,9 +1315,9 @@ $("#a_n").value = "3"; $("#b_n").value = "3";
 document.querySelectorAll('.chk input').forEach(c => c.addEventListener('change', () => c.closest('.chk').classList.toggle('on', c.checked)));
 
 document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".seg button").forEach(x => x.classList.remove("on"));
+  document.querySelectorAll(".seg button").forEach(x => { x.classList.remove("on"); x.setAttribute("aria-pressed", "false"); });
   document.querySelectorAll(".pane").forEach(x => x.classList.remove("on"));
-  b.classList.add("on"); $("#" + b.dataset.pane).classList.add("on");
+  b.classList.add("on"); b.setAttribute("aria-pressed", "true"); $("#" + b.dataset.pane).classList.add("on");
 }));
 
 /* 手機：闊表格加「家庭人數」選單，只顯示所選一行 */
@@ -1516,7 +1527,7 @@ $("#b_go").addEventListener("click", () => {
 const links = [...document.querySelectorAll("#nav a")];
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
-  links.forEach(l => l.classList.toggle("on", l.getAttribute("href") === "#" + e.target.id));
+  links.forEach(l => { const on = l.getAttribute("href") === "#" + e.target.id; l.classList.toggle("on", on); if (on) l.setAttribute("aria-current", "location"); else l.removeAttribute("aria-current"); });
   /* 手機導覽左右捲動時，將選中嗰項捲入畫面（只捲導覽，唔郁成頁） */
   const nav = document.getElementById("nav"), on = nav && nav.querySelector("a.on");
   if (on && nav.scrollWidth > nav.clientWidth) {
@@ -1572,5 +1583,11 @@ var l=a.offsetLeft-nav.offsetLeft,r=l+a.offsetWidth;if(l<nav.scrollLeft||r>nav.s
 })();
 </script>
 <!-- /MKPA 列印保護 -->
+<script>/* MKPA 標準：可捲動框（闊表格等）加 tabindex／role／aria-label，等鍵盤都捲到；新加入嘅表格自動處理 */
+(function(){var SEL='.table-wrap,.table-scroll,.tbl-wrap,.cmpwrap,.mk-scroll',t=0;
+function lab(w){var e=w,h=null;while(e&&e!==document.body&&!h){var p=e.previousElementSibling;while(p&&!h){if(/^H[1-4]$/.test(p.tagName))h=p;else if(p.querySelectorAll){var q=p.querySelectorAll('h1,h2,h3,h4');if(q.length)h=q[q.length-1];}p=p.previousElementSibling;}e=e.parentElement;}
+return (h?h.textContent.replace(/\s+/g,' ').trim().slice(0,40)+'：':'')+'表格，可左右捲動';}
+function fix(){t=0;document.querySelectorAll(SEL).forEach(function(w){if(w.hasAttribute('tabindex'))return;w.tabIndex=0;w.setAttribute('role','region');if(!w.hasAttribute('aria-label'))w.setAttribute('aria-label',lab(w));});}
+fix();new MutationObserver(function(){if(!t)t=requestAnimationFrame(fix);}).observe(document.body,{childList:true,subtree:true});})();</script>
 </body>
 </html>
