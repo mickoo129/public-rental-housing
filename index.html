@@ -328,7 +328,7 @@ footer .mk-copy{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,2
 .brand .logo{width:24px;height:24px;flex:none;display:block}
 /* emphasis */
 .key{color:var(--alert);font-weight:600}
-mark{background:linear-gradient(transparent 52%,#ffe17a 52%);color:inherit;padding:0 1px;border-radius:2px}
+mark{background:linear-gradient(transparent 52%,#ffe17a 52%);color:var(--mk-ink);padding:0 1px;border-radius:2px}
 
 /* structured result */
 .res-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
@@ -349,7 +349,7 @@ mark{background:linear-gradient(transparent 52%,#ffe17a 52%);color:inherit;paddi
 
 /* responsive */
 @media (max-width:900px){
-  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))} /* 兩欄一樣闊，長數字唔好撐闊右欄（2026-12 Impeccable 評審）*/
   
   .persona{grid-template-columns:repeat(2,1fr)}
   .pcard{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
@@ -549,7 +549,7 @@ mark{background:linear-gradient(transparent 52%,#ffe17a 52%);color:inherit;paddi
 .mk-ecard-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--mk-brand-ink);color:#fff!important;font-weight:700;font-size:16px;text-decoration:none!important;white-space:nowrap}
 .mk-ecard-btn:hover{background:var(--mk-deep)}
 .mk-ecard-qr{display:none}
-.mk-copy{margin:14px 0 0;font-size:13px;color:var(--mk-muted);font-family:var(--mk-sans)}
+.mk-copy{margin:14px 0 0;font-size:13px;color:var(--mk-muted);font-family:var(--mk-sans);text-wrap:balance} /* 手機唔好剩「版權所有。」一行（2026-12 Impeccable 評審）*/
 .mk-print-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--mk-brand);background:var(--mk-surface);color:var(--mk-brand-ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
 .mk-print-btn:hover{background:var(--mk-brand-soft)}
 .mk-print-head{display:none}
@@ -735,6 +735,7 @@ section.ph + section:not(.ph){padding-top:72px}
 .pcard:before{display:none}
 .pcard:hover{background:var(--mk-bg)}
 .jstep.pa{--jc:var(--mk-brand-ink)!important} .jstep.pb{--jc:var(--mk-brand)!important} .jstep.pc{--jc:var(--mk-deep)!important}
+.jstep.pb .jdot{background:var(--mk-brand-fill)!important;border-color:var(--mk-brand-fill)!important} /* 白字要夠 4.5:1（2026-12 Impeccable 評審）*/
 .phases div:first-child{border-color:var(--mk-brand-line)!important;color:var(--mk-brand-ink)!important}
 .phases div:nth-child(2){border-color:var(--mk-brand)!important;color:var(--mk-brand-ink)!important}
 .phases div:last-child{border-color:var(--mk-deep)!important;color:var(--mk-deep)!important}
@@ -791,6 +792,8 @@ section.ph + section:not(.ph){padding-top:72px}
 }
 #declare[data-view="all"] .app-only-note{color:var(--muted);font-size:14px}
 
+@media (max-width:420px){.stat,.stat+.stat{padding-left:16px;padding-right:16px}.stat .v{font-size:23px}} /* 手機：長數字（例如 $2,590,000）唔好撐出卡片 */
+@media (max-width:1279px){.mk-bar>.brand{flex:1 1 auto}} /* 分頁掣落第二行時，分享／列印掣推去最右（2026-12 Impeccable 評審）*/
 </style>
 </head>
 <body>
