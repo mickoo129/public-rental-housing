@@ -1418,7 +1418,7 @@ details.more[open] .m-o{display:inline}
   <details><summary><span class="ftag">申報</span>儲蓄保單退保後，再用這筆錢買另一份儲蓄保單，怎樣申報？</summary><div class="ans"><p>儲蓄或投資保單本身就是<span class="key">須申報的資產</span>，由現金轉成保單，資產並不會因此消失。</p><p class="sub">以下以 4 月周期為例；10 月周期把日期換成 10 月 31 日即可。</p><p>如 3 月退保、4 月 30 日前已買入新保單，申報時須填報<mark>新保單於 4 月 30 日的保單價值</mark>（現金價值，連累積紅利及利息），而不是已繳保費；數字以保險公司提供的資料為準，並須保留退保及新保單文件備查。</p><p>退保前 12 個月內派發的紅利或利息，屬入息，須攤分計入。退保時的終期紅利如何處理，建議向屋邨辦事處確認。退保款不屬可扣除的一筆過退休金或賠償。</p><p class="sub">購買保單應按保障及儲蓄需要決定；如目的是壓低公屋申報的資產數字，有可能被視為虛假陳述。</p></div></details>
   <details><summary><span class="ftag">申報</span>申報前把錢轉給親友，是否就不用申報？</summary><div class="ans"><p>不一定。<span class="key">借給他人而未收回的款項，屬須申報的資產</span>。房屋署抽查時可要求提供銀行紀錄，申報前的大額轉賬可能被追問去向。</p><p>為符合限額而隱瞞資產，屬虛假陳述：<span class="key">最高罰款 $50,000 及監禁 6 個月</span>，另須補交最高三倍少付租金，房委會亦可終止租約，5 年內不得申請公屋。</p></div></details>
   <details><summary><span class="ftag f2">申請</span>配屋可以拒絕多少次？</summary><div class="ans"><p>一般申請者會逐一獲得最多<b>三次</b>配屋建議。<span class="key">三次都拒絕而沒有房屋署接納的理由，申請會被取消，並要在取消日期一年後才可重新申請</span>，輪候時間亦要重新計算。</p></div></details>
-  <details><summary><span class="ftag f2">申請</span>平均輪候 4.4 年，是否代表一定等 4.4 年？</summary><div class="ans"><p>不是。這是截至 2026 年 9 月底、過去 12 個月獲安排上樓（包括傳統公屋及簡約公屋）的一般申請者平均數。只計傳統公屋為 5.3 年；長者一人申請者為 3.9 年；非長者一人申請按分數排隊，不適用。實際等候視乎選區、家庭人數及單位供應。</p></div></details>
+  <details><summary><span class="ftag f2">申請</span>平均輪候 4.4 年，是否代表一定等 4.4 年？</summary><div class="ans"><p>不是。這是截至 2026 年 9 月底、過去 12 個月獲安排上樓（包括傳統公屋及簡約公屋）的一般申請者平均數。只計傳統公屋為 5.3 年；長者一人申請者為 3.2 年（只計傳統公屋為 3.9 年）；非長者一人申請按分數排隊，不適用。實際等候視乎選區、家庭人數及單位供應。</p></div></details>
   <details><summary><span class="ftag f2">申請</span>輪候期間收入增加超出上限怎麼辦？</summary><div class="ans"><p>須書面通知房屋署。詳細資格審查時須符合當時限額，超標的申請可被取消。限額每年 4 月檢討。</p></div></details>
   <details><summary><span class="ftag f2">申請</span>非長者一人申請大約何時有機會上樓？</summary><div class="ans"><p>按分數而非年期。2024/25 年度獲安排詳細資格審查的分數為 444 分，獲配者介乎 50 至 59 歲。</p></div></details>
   <details><summary><span class="ftag f3">租戶</span>哪些住戶毋須申報入息及資產？</summary><div class="ans"><p>所有成員年滿 60 歲、全部領取綜援、全部合資格領取傷殘津貼，或屬以上組合的住戶，只須每兩年申報居住情況。</p></div></details>
@@ -1609,13 +1609,13 @@ function mkShare(url){
 function mkToast(msg){ var t = document.createElement('div'); t.className = 'mk-toast'; t.setAttribute('role','status'); t.textContent = msg; (document.querySelector('dialog[open]') || document.body).appendChild(t); setTimeout(function(){ t.remove(); }, 2400); }
 
 /* ===== 速查：申請人類型 → 限額、輪候時間 ===== */
-const WAIT = { comp: "4.4", trad: "5.3", eld: "3.9", asof: "2026 年 9 月底" };   /* 房屋局 2026-11-20 公布 */
+const WAIT = { comp: "4.4", trad: "5.3", eldComp: "3.2", eld: "3.9", asof: "2026 年 9 月底" };   /* 房屋局 2026-11-20 公布 */
 const QT = {
   young:  { fixed: 1, x: 1, note: "按 1 人計算。", wk: "排隊方式", wait: "按分數",
             queue: "非長者一人申請按「配額及計分制」排隊，看分數而不看輪候年期。2024/25 年度分數線為 " + QPS_CUT + " 分。",
             link: ["#tools", "p3", "計算自己的分數 →"] },
-  eld1:   { fixed: 1, x: 2, note: "年滿 60 歲，資產上限是一般的兩倍。", wk: "長者一人申請者（傳統公屋）", wait: WAIT.eld + "<small>年</small>",
-            queue: "「高齡單身人士優先配屋計劃」：58 歲可申請，配屋時須年滿 60 歲，一般較早獲處理。",
+  eld1:   { fixed: 1, x: 2, note: "年滿 60 歲，資產上限是一般的兩倍。", wk: "長者一人申請者綜合輪候時間", wait: WAIT.eldComp + "<small>年</small>",
+            queue: "「高齡單身人士優先配屋計劃」：58 歲可申請，配屋時須年滿 60 歲，一般較早獲處理。只計傳統公屋為 " + WAIT.eld + " 年。",
             link: ["#types", null, "看長者優先計劃 →"] },
   eldall: { def: 2, x: 2, note: "所有成員年滿 60 歲，資產上限是一般的兩倍。", wk: "一般申請者綜合輪候時間", wait: WAIT.comp + "<small>年</small>",
             queue: "按登記日期排隊；兩位或以上長者共住，可申請「共享頤年」優先配屋。只計傳統公屋為 " + WAIT.trad + " 年。",
