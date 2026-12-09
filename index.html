@@ -848,15 +848,16 @@ section.ph + section:not(.ph){padding-top:72px}
 .path-k{font-size:13px;font-weight:700;color:#fff;background:var(--mk-deep);padding:2px 10px;border-radius:6px}
 .path-band b{font-size:24px;color:var(--mk-deep)}
 .path-band small{flex-basis:100%;font-size:14px;color:var(--mk-muted)}
+.path-band small a{font-weight:700;color:var(--mk-brand-ink);white-space:nowrap}
 .path-band + section{margin-top:8px!important;padding-top:24px!important}
-details.more{padding:0}
-details.more>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:26px 26px 22px}
+details.more{margin-top:6px;padding:0;border-top:0}
+details.more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;margin:0;font-size:15px;font-weight:700;color:var(--mk-brand-ink)}
 details.more>summary::-webkit-details-marker{display:none}
-details.more>summary h3{margin:0}
-details.more>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--mk-muted);border-bottom:2px solid var(--mk-muted);transform:rotate(45deg);align-self:center}
-details.more[open]>summary::after{transform:rotate(-135deg)}
-.more-k{font-size:13.5px;color:var(--mk-muted)}
-details.more>ul{padding:0 26px 22px}
+details.more>summary::after{content:"";position:static;transition:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+details.more[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+details.more>ul{margin-top:6px}
+details.more .m-o,details.more[open] .m-c{display:none}
+details.more[open] .m-o{display:inline}
 .q-tool{margin:14px 0 0}
 .q-tool a{font-weight:700;color:var(--mk-brand-ink)}
 @media (max-width:1023px){.q-grid{grid-template-columns:1fr 1fr}.q-grid .q-card:last-child{grid-column:1/-1}}
@@ -878,8 +879,6 @@ details.more>ul{padding:0 26px 22px}
   .q-paths{grid-template-columns:1fr}
   .path-band{margin-top:56px}
   .path-band b{font-size:21px}
-  details.more>summary{padding:20px 20px 16px}
-  details.more>ul{padding:0 20px 18px}
 }
 @media print{
   .q-pick,.q-btn,.q-seg,.q-paths,.q-link,.q-more,.q-tool{display:none!important}
@@ -901,7 +900,7 @@ details.more>ul{padding:0 26px 22px}
   .path-band{margin:0;padding-top:0;break-before:page;break-after:avoid}
   main>.path-band + section{break-before:avoid!important;padding-top:10px!important}
   details.more>ul{display:block}
-  details.more>summary::after{display:none}
+  details.more>summary{display:none}
 }
 
 </style>
@@ -1061,8 +1060,9 @@ details.more>ul{padding:0 26px 22px}
       </ul>
     </div>
     <div class="stack">
-      <details class="card top tc-coral more">
-        <summary><h3>一般不能申請的人士</h3><span class="more-k">5 類，按此查看</span></summary>
+      <div class="card top tc-coral">
+        <h3>一般不能申請的人士</h3>
+        <details class="more"><summary><span class="m-c">共 5 類，按此查看</span><span class="m-o">按此收起</span></summary>
         <ul class="checks x">
           <li><b>現有公屋或房協出租屋邨租戶及其戶籍成員</b></li>
           <li><b>資助房屋業主或曾享用資助置業的人士及其配偶</b><span>如居屋、租置計劃、置業貸款等。前業主在破產、依靠綜援、家庭破裂等特殊情況下，房委會可酌情處理。</span></li>
@@ -1071,6 +1071,7 @@ details.more>ul{padding:0 26px 22px}
           <li><b>申請時作虛假陳述被取消申請</b><span>由取消日期起計 <span class="key">5 年內不得再申請</span>。</span></li>
         </ul>
       </details>
+      </div>
       <div class="note"><p><span class="nt">申請費用全免</span>可網上申請，或於屋邨辦事處、房屋署申請分組、各區民政諮詢中心索取表格。查詢熱線 2712 2712。</p></div>
     </div>
   </div>
@@ -1295,7 +1296,7 @@ details.more>ul{padding:0 26px 22px}
   <div class="note mk-no-print" style="margin-top:16px"><p><span class="nt">家中有 65 歲或以上長者？</span>公屋與長生津的入息及資產計法不同。可用「長者公屋＋長生津計算機」一次過查看兩邊資格及相差多少。 <a href="https://elderly-housing-calc.netlify.app/" target="_blank" rel="noopener"><b>開啟計算機 ↗</b></a></p></div>
 </section>
 
-<div class="path-band" id="path-tenant"><span class="path-k">第二部分</span><b>已住在公屋</b><small>上樓之後 → 每兩年申報 → 富戶政策</small></div>
+<div class="path-band" id="path-tenant"><span class="path-k">第二部分</span><b>已住在公屋</b><small>上樓之後 → 每兩年申報 → 富戶政策。想先看申報及富戶政策，可直接跳到 <a href="#review">定期審查 →</a></small></div>
 
 <!-- LIVING -->
 <section id="living" class="ph c6">
