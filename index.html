@@ -733,6 +733,17 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
 .mk-tiers-lab>span.on{color:var(--mk-ink);font-weight:700}
 .mk-tiers-lab>span>i{font-style:normal;white-space:nowrap;font-family:"Barlow","Noto Sans HK",system-ui,sans-serif}
 @media print{.mk-limit-bar,.mk-tiers-bar>span{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* 按客人情況列印（2026 年 12 月）：.mk-print-case 列印版頂寫「列印情況」；.mk-pask 係「想印哪一份？」對話框（mkPrintAsk） */
+.mk-print-case{display:none}
+@media print{.mk-print-case:not(:empty){display:block;margin:0 0 12px;padding:7px 12px;border:1px solid #CFD8D6;border-left:4px solid var(--mk-brand);border-radius:6px;font-size:10.5pt;line-height:1.5;color:var(--mk-ink);break-inside:avoid}.mk-print-case b{color:var(--mk-deep)}.mk-pask{display:none!important}}
+.mk-pask{border:0;border-radius:14px;padding:20px;width:min(420px,calc(100vw - 32px));box-shadow:0 12px 40px rgba(0,0,0,.22);color:var(--mk-ink);font-family:"Noto Sans HK","PingFang HK","Microsoft JhengHei",system-ui,sans-serif}
+.mk-pask::backdrop{background:rgba(14,30,28,.45)}
+.mk-pask h2{margin:0 0 12px;font-size:18px;color:var(--mk-deep)}
+.mk-pask-btn{display:block;width:100%;text-align:left;margin:0 0 10px;padding:12px 14px;border:1px solid var(--mk-line);border-radius:10px;background:#fff;font:inherit;font-size:16px;font-weight:700;color:var(--mk-ink);cursor:pointer;min-height:44px}
+.mk-pask-btn small{display:block;margin-top:2px;font-size:13px;font-weight:400;color:var(--mk-muted)}
+.mk-pask-btn.on{border-color:var(--mk-brand);box-shadow:inset 0 0 0 1px var(--mk-brand);background:var(--mk-brand-soft)}
+.mk-pask-btn:hover{border-color:var(--mk-brand)}
+.mk-pask-x{display:block;margin:4px auto 0;padding:8px 16px;border:0;background:none;font:inherit;font-size:14px;color:var(--mk-muted);cursor:pointer;min-height:40px}
 /* ===== MKPA 統一標準 完 ===== */
 /* 平板同手機：導覽落第二行（跟 MKPA 標準頁頭） */
 @media (max-width:1023px){.bar .brand{flex:1;min-width:0}}
@@ -927,6 +938,22 @@ details.more[open] .m-o{display:inline}
   details.more>summary{display:none}
 }
 
+
+/* 按客人情況列印（標準 mkPrintAsk）：只印速查、計算結果同下一步 */
+.print-mine{display:none}
+@media print{
+  .print-mine:not(:empty){display:block;margin:14px 0 0;break-inside:auto}
+  .print-mine h3{font-size:13pt;color:var(--mk-deep);margin:12px 0 6px}
+  .pr-res{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:0 0 10px;break-inside:avoid}
+  .pr-in{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin:0 0 8px;font-size:10pt}
+  .pr-in div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted #d5dbd9;padding:2px 0}
+  .pr-in dt{color:var(--mk-muted)}.pr-in dd{margin:0;font-weight:700;text-align:right}
+  .pr-res .result{display:block!important;margin:0;border:0;padding:0;background:none}
+  .print-next p{font-size:10.5pt;margin:4px 0}
+  body.mk-print-only main>*:not(#printCase):not(#quick):not(.print-mine){display:none!important}
+  body.mk-print-only main>section.quick{padding-top:0!important}
+  body.mk-print-only footer .src,body.mk-print-only footer .disc-long{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -948,12 +975,13 @@ details.more[open] .m-o{display:inline}
     </nav>
     <div class="tools">
       <button type="button" class="mk-share-btn" onclick="shareThis()">分享<span class="mk-long">呢個方案</span></button>
-      <button type="button" class="mk-print-btn" onclick="window.print()">列印<span class="mk-long"> / 存 PDF</span></button>
+      <button type="button" class="mk-print-btn" onclick="prhPrint()">列印<span class="mk-long"> / 存 PDF</span></button>
     </div>
   </div>
 </header>
 
 <main class="wrap">
+<div class="mk-print-case" id="printCase"></div>
 
 <!-- HERO -->
 <div class="hero">
@@ -1048,6 +1076,8 @@ details.more[open] .m-o{display:inline}
 </section>
 
 <!-- JOURNEY -->
+<div class="print-mine" id="printRes"></div>
+<div class="print-mine print-next" id="printNext"></div>
 <section id="journey">
   <div class="sec-head"><div class="sec-no">00 總覽</div><div><h2>由申請到長住的八個階段</h2><p>上樓之後仍要定期申報，確保公屋資源留給有需要的家庭。</p></div></div>
   <div class="card">
@@ -1701,6 +1731,63 @@ $("#q_calc").addEventListener("click", () => {
   setTimeout(() => $("#a_i").focus({ preventScroll: true }), 400);
 });
 qn.value = "4"; qRender();
+
+/* ===== 按客人情況列印 ===== */
+function prhInputs(pane){
+  const rows=[];
+  pane.querySelectorAll(".field").forEach(fd=>{
+    fd.querySelectorAll("select,input").forEach(el=>{
+      let lb, v;
+      if (el.type==="checkbox"){ if(!el.checked) return; lb="其他情況"; v=el.closest("label").textContent.trim(); }
+      else { const l=fd.querySelector("label[for='"+el.id+"']"); lb=(l?l.textContent:"").replace(/（\$.*?）|（\$）/g,"").trim();
+        v = el.tagName==="SELECT" ? el.options[el.selectedIndex].text : (el.value===""? "" : (/入息|資產|租金/.test(lb)? f(+el.value) : el.value)); if(v==="") return; }
+      rows.push([lb,v]);
+    });
+  });
+  return rows;
+}
+function prhPrintFill(){
+  const b=document.querySelector(".q-types button[aria-pressed=true]");
+  const tLab=b ? b.childNodes[0].textContent.trim() + (b.querySelector("small")? "（"+b.querySelector("small").textContent.trim()+"）":"") : "";
+  const t=QT[qType], n=t.fixed || +qn.value;
+  const parts=["申請人類別：<b>"+tLab+"</b>", "家庭人數：<b>"+label(n)+"</b>"];
+  const res=[...document.querySelectorAll("#a_res.show,#b_res.show,#s_res.show")];
+  if (res.length) parts.push("已計算："+res.map(r=>document.querySelector('.seg button[data-pane="'+r.closest(".pane").id+'"]').textContent).join("、"));
+  $("#printCase").innerHTML="列印情況　"+parts.join("　・　");
+  $("#printRes").innerHTML = res.length ? "<h3>計算結果</h3>" + res.map(r=>{
+    const pane=r.closest(".pane"), name=document.querySelector('.seg button[data-pane="'+pane.id+'"]').textContent;
+    const rows=prhInputs(pane);
+    return '<div class="pr-res"><h4 style="margin:0 0 6px;font-size:11pt">'+name+'</h4>'+(rows.length?'<dl class="pr-in">'+rows.map(x=>"<div><dt>"+x[0]+"</dt><dd>"+x[1]+"</dd></div>").join("")+"</dl>":"")+'<div class="result '+r.className.replace(/\bresult\b|\bshow\b/g,"")+'">'+r.innerHTML+"</div></div>";
+  }).join("") : "";
+  const url=location.origin+location.pathname;
+  $("#printNext").innerHTML="<h3>下一步</h3><p>申請步驟、所需文件、輪候及配屋安排，以及入住後的申報要求，請看《公屋全程指南》："+url+"</p><p>以上只作初步參考，以房委會審核為準。查詢：房委會熱線 2712 2712。</p>";
+}
+addEventListener("beforeprint", prhPrintFill);
+function prhPrint(){
+  prhPrintFill();
+  mkPrintAsk({ only:"只印這位客人的情況", onlyNote:"申請人類別、限額、輪候時間"+(document.querySelector("#a_res.show,#b_res.show,#s_res.show")?"、計算結果":"")+"及下一步，約 1–2 頁",
+    full:"印全份指南", fullNote:"所有章節，頁數較多；頂部同樣列出這位客人的情況" });
+}
+/* 標準 mkPrintAsk（mkpa-tools/_standard/snippets.html 第 9 段） */
+function mkPrintAsk(o){
+  o = o || {};
+  if (window.mkPrintBlocked && window.mkPrintBlocked()) { window.mkPrintHelp && window.mkPrintHelp(); return; }
+  if (o.ready && !o.ready()) { window.print(); return; }
+  var d = document.getElementById('mkPask');
+  if (!d) { d = document.createElement('dialog'); d.id = 'mkPask'; d.className = 'mk-pask'; d.setAttribute('aria-labelledby', 'mkPaskT'); document.body.appendChild(d); }
+  d.innerHTML = '<h2 id="mkPaskT">想印哪一份？</h2>'
+    + '<button type="button" class="mk-pask-btn on" data-m="only">' + (o.only || '只印這位客人的情況') + '<small>' + (o.onlyNote || '') + '</small></button>'
+    + '<button type="button" class="mk-pask-btn" data-m="full">' + (o.full || '印全份') + '<small>' + (o.fullNote || '') + '</small></button>'
+    + '<button type="button" class="mk-pask-x" data-m="x">取消</button>';
+  d.onclick = function(e){
+    var b = e.target.closest && e.target.closest('button'); if (!b) return;
+    d.close(); if (b.dataset.m === 'x') return;
+    if (b.dataset.m === 'only') document.body.classList.add(o.onlyClass || 'mk-print-only');
+    setTimeout(function(){ window.print(); }, 60);
+  };
+  d.showModal(); d.querySelector('.mk-pask-btn').focus();
+}
+addEventListener('afterprint', function(){ document.body.classList.remove('mk-print-only'); });
 
 function show(el, cls, title, lines, html){
   el.className = "result show " + cls;
