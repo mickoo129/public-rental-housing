@@ -705,6 +705,34 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
 /* 輸入框提示字最少 4.5:1（2026-12 Impeccable 評審）；工具唔好改淡 */
 ::placeholder{color:#6B7877;opacity:1}
 :where(input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=file]),select,textarea):focus{outline:none;border-color:var(--mk-brand);box-shadow:inset 0 0 0 1px var(--mk-brand)}
+/* 上限對照條（2026 年 12 月）：「你的數字 vs 上限」結果（長生津、公屋、富戶等）。
+   <div class="mk-limit ok|warn|bad"><div class="mk-limit-h"><span class="mk-limit-k">資產</span><span class="mk-limit-v"><b>$520,000</b>／上限 $590,000</span></div>
+   <div class="mk-limit-bar"><i style="width:88%"></i></div><div class="mk-limit-gap">仍有 $70,000</div></div>
+   ok：上限 90% 以下；warn：90%–100%（接近上限）；bad：超出。數字同「仍有／超出」一定要寫，唔可以只靠條同顏色。 */
+.mk-limit{margin:10px 0;--lc:var(--mk-brand);--lt:var(--mk-brand-ink)}
+.mk-limit.warn{--lc:#D99A00;--lt:var(--mk-warn)}
+.mk-limit.bad{--lc:var(--mk-danger);--lt:var(--mk-danger)}
+.mk-limit-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;font-size:14px}
+.mk-limit-k{font-weight:700;color:var(--mk-ink)}
+.mk-limit-v{color:var(--mk-muted);font-variant-numeric:tabular-nums}
+.mk-limit-v b{color:var(--mk-ink);font-family:"Barlow","Noto Sans HK",system-ui,sans-serif;font-size:16px}
+.mk-limit-bar{height:10px;border-radius:99px;background:#E7ECEB;overflow:hidden;margin:6px 0 4px}
+.mk-limit-bar>i{display:block;height:100%;border-radius:99px;background:var(--lc);min-width:4px}
+.mk-limit-gap{font-size:14px;font-weight:700;color:var(--lt)}
+/* 分級條：結果有幾級（例如富戶 2.5／3.5／4.5 倍、遷出）。每段 <span style="flex:N" class="lv0…lv4">，選中加 .on；
+   <b class="mk-tiers-pin" style="left:43%">你在這裡</b>；下面 .mk-tiers-lab 每格同一個 flex，寫級別名同起點（<i> 包住數字，手機用「5.2 萬」咁短）。 */
+.mk-tiers{position:relative;padding-top:26px;margin:10px 0}
+.mk-tiers-bar,.mk-tiers-lab{display:flex;gap:2px}
+.mk-tiers-bar>span{height:12px;opacity:.35}
+.mk-tiers-bar>span:first-child{border-radius:99px 0 0 99px}.mk-tiers-bar>span:last-child{border-radius:0 99px 99px 0}
+.mk-tiers-bar>span.on{opacity:1;box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)}
+.mk-tiers .lv0{background:var(--mk-brand)}.mk-tiers .lv1{background:#E8B931}.mk-tiers .lv2{background:#D99A00}.mk-tiers .lv3{background:#E0624F}.mk-tiers .lv4{background:var(--mk-danger)}
+.mk-tiers-pin{position:absolute;top:0;transform:translateX(-50%);font-size:12px;font-weight:700;color:var(--mk-ink);white-space:nowrap;background:#fff;border:1px solid var(--mk-line);border-radius:6px;padding:0 6px;line-height:20px}
+.mk-tiers-pin::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-4px;border:4px solid transparent;border-bottom:0;border-top-color:var(--mk-ink)}
+.mk-tiers-lab>span{font-size:12px;line-height:1.35;color:var(--mk-muted);padding-top:4px;min-width:0;overflow-wrap:anywhere}
+.mk-tiers-lab>span.on{color:var(--mk-ink);font-weight:700}
+.mk-tiers-lab>span>i{font-style:normal;white-space:nowrap;font-family:"Barlow","Noto Sans HK",system-ui,sans-serif}
+@media print{.mk-limit-bar,.mk-tiers-bar>span{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 /* ===== MKPA 統一標準 完 ===== */
 /* 平板同手機：導覽落第二行（跟 MKPA 標準頁頭） */
 @media (max-width:1023px){.bar .brand{flex:1;min-width:0}}
@@ -1615,16 +1643,16 @@ const QT = {
             queue: "非長者一人申請按「配額及計分制」排隊，看分數而不看輪候年期。2024/25 年度分數線為 " + QPS_CUT + " 分。",
             link: ["#tools", "p3", "計算自己的分數 →"] },
   eld1:   { fixed: 1, x: 2, note: "年滿 60 歲，資產上限是一般的兩倍。", wk: "長者一人申請者綜合輪候時間", wait: WAIT.eldComp + "<small>年</small>",
-            queue: "「高齡單身人士優先配屋計劃」：58 歲可申請，配屋時須年滿 60 歲，一般較早獲處理。只計傳統公屋為 " + WAIT.eld + " 年。",
+            queue: "「高齡單身人士優先配屋計劃」：58 歲可申請，配屋時須年滿 60 歲，一般較早獲處理。「綜合」即連簡約公屋一併計算；只計傳統公屋為 " + WAIT.eld + " 年。",
             link: ["#types", null, "看長者優先計劃 →"] },
   eldall: { def: 2, x: 2, note: "所有成員年滿 60 歲，資產上限是一般的兩倍。", wk: "一般申請者綜合輪候時間", wait: WAIT.comp + "<small>年</small>",
-            queue: "按登記日期排隊；兩位或以上長者共住，可申請「共享頤年」優先配屋。只計傳統公屋為 " + WAIT.trad + " 年。",
+            queue: "按登記日期排隊；兩位或以上長者共住，可申請「共享頤年」優先配屋。「綜合」即連簡約公屋一併計算；只計傳統公屋為 " + WAIT.trad + " 年。",
             link: ["#types", null, "看長者優先計劃 →"] },
   eldfam: { def: 3, x: 1, note: "只要有一位成員未滿 60 歲，資產上限便不會加倍。", wk: "一般申請者綜合輪候時間", wait: WAIT.comp + "<small>年</small>",
-            queue: "與 60 歲或以上父母同住，可申請「天倫樂優先配屋」，約提早 6 個月處理。只計傳統公屋為 " + WAIT.trad + " 年。",
+            queue: "與 60 歲或以上父母同住，可申請「天倫樂優先配屋」，約提早 6 個月處理。「綜合」即連簡約公屋一併計算；只計傳統公屋為 " + WAIT.trad + " 年。",
             link: ["#types", null, "看天倫樂優先配屋 →"] },
   fam:    { def: 4, x: 1, note: "", wk: "一般申請者綜合輪候時間", wait: WAIT.comp + "<small>年</small>",
-            queue: "按登記日期排隊。家中有一歲或以下嬰兒，可申請「家有初生」，縮減一年輪候時間。只計傳統公屋為 " + WAIT.trad + " 年。",
+            queue: "按登記日期排隊。家中有一歲或以下嬰兒，可申請「家有初生」，縮減一年輪候時間。「綜合」即連簡約公屋一併計算；只計傳統公屋為 " + WAIT.trad + " 年。",
             link: ["#types", null, "看各類申請的排隊方式 →"] }
 };
 let qType = "fam";
@@ -1674,12 +1702,27 @@ $("#q_calc").addEventListener("click", () => {
 });
 qn.value = "4"; qRender();
 
-function show(el, cls, title, lines){
+function show(el, cls, title, lines, html){
   el.className = "result show " + cls;
-  el.innerHTML = `<h4>${title}</h4>` + lines.map(l => `<p>${l}</p>`).join("");
+  el.innerHTML = `<h4>${title}</h4>` + (html || "") + lines.map(l => `<p>${l}</p>`).join("");
 }
+/* 標準上限對照條／分級條（mkpa-tools/_standard/snippets.html 第 8 段） */
+function mkLimit(label, val, lim, money){
+  var r = lim ? val / lim : 0, cls = val > lim ? 'bad' : r >= 0.9 ? 'warn' : 'ok';
+  var gap = val > lim ? '超出 ' + money(val - lim) : (cls === 'warn' ? '接近上限，' : '') + '仍有 ' + money(lim - val);
+  return '<div class="mk-limit ' + cls + '"><div class="mk-limit-h"><span class="mk-limit-k">' + label + '</span><span class="mk-limit-v"><b>' + money(val) + '</b>／上限 ' + money(lim) + '</span></div>'
+    + '<div class="mk-limit-bar" aria-hidden="true"><i style="width:' + Math.min(100, r * 100).toFixed(1) + '%"></i></div><div class="mk-limit-gap">' + gap + '</div></div>';
+}
+function mkTiers(tiers, val, max, money){
+  var span = function(t){ return ((t.to == null ? max : Math.min(t.to, max)) - t.from) / max; };
+  var on = tiers.findIndex(function(t){ return val >= t.from && (t.to == null || val <= t.to); });
+  var pin = Math.max(8, Math.min(92, val / max * 100));
+  return '<div class="mk-tiers"><b class="mk-tiers-pin" style="left:' + pin + '%">你在這裡</b><div class="mk-tiers-bar" aria-hidden="true">'
+    + tiers.map(function(t, i){ return '<span class="lv' + t.lv + (i === on ? ' on' : '') + '" style="flex:' + span(t) + '"></span>'; }).join('')
+    + '</div><div class="mk-tiers-lab">' + tiers.map(function(t, i){ return '<span class="' + (i === on ? 'on' : '') + '" style="flex:' + span(t) + '">' + t.n + '<br><i>' + (i ? money(t.from) : '') + '</i></span>'; }).join('') + '</div></div>';
+}
+const wan = n => (n / 10000).toFixed(n >= 1e6 ? 0 : 1).replace(/\.0$/, "") + " 萬";
 const num = id => { const v = parseFloat($(id).value); return isNaN(v) ? null : Math.max(0, v); };
-const mark = ok => ok ? "符合" : "超出";
 
 $("#a_go").addEventListener("click", () => {
   const n = +$("#a_n").value, inc = num("#a_i"), ast = num("#a_a"), eld = $("#a_e").checked, prop = $("#a_p").checked;
@@ -1687,13 +1730,14 @@ $("#a_go").addEventListener("click", () => {
   if (prop) return show(res, "r-bad", "不符合資格", ["家庭成員擁有香港住宅物業，不符合申請資格。"]);
   if (inc === null || ast === null) return show(res, "r-warn", "請輸入入息及資產", ["兩項都需要填寫才能評估。"]);
   const L = LIMITS[n-1], aLim = eld ? L[3]*2 : L[3];
-  const lines = [`入息 ${f(inc)}，上限 ${f(L[1])}：${mark(inc <= L[1])}`, `資產 ${f(ast)}，上限 ${f(aLim)}${eld ? "（全長者家庭）" : ""}：${mark(ast <= aLim)}`];
+  const bars = mkLimit("每月入息", inc, L[1], f) + mkLimit(eld ? "資產（全長者家庭，限額 ×2）" : "資產", ast, aLim, f);
   if (inc <= L[1] && ast <= aLim) {
-    const room = L[1] - inc;
-    const extra = room < L[1]*0.1 ? `入息只比上限低 ${f(room)}，輪候期間收入稍有增加便可能超標。` : `入息距離上限尚有 ${f(room)}。`;
-    return show(res, "r-ok", "初步符合入息及資產限額", [...lines, extra, "仍須符合年齡、入境權及居港年期等其他資格。"]);
+    const near = inc >= L[1]*0.9 || ast >= aLim*0.9;
+    return show(res, near ? "r-warn" : "r-ok", near ? "初步符合，但接近上限" : "初步符合入息及資產限額",
+      [...(near ? ["輪候期間入息或資產稍有增加，便可能超出限額；詳細資格審查時會按當時限額再計一次。"] : []), "仍須符合年齡、入境權及居港年期等其他資格。"], bars);
   }
-  show(res, "r-bad", "超出限額", [...lines, "目前未符合申請資格。限額每年 4 月檢討。"]);
+  const which = inc > L[1] && ast > aLim ? "入息和資產都" : inc > L[1] ? "入息" : "資產";
+  show(res, "r-bad", which + "超出限額", ["目前未符合申請資格。限額每年 4 月檢討。"], bars);
 });
 
 $("#b_go").addEventListener("click", () => {
@@ -1729,12 +1773,15 @@ $("#b_go").addEventListener("click", () => {
   const rentText = t => t === 0 ? "正常租金" : `${MULT[t]} 倍淨租金<small>另加差餉</small>`;
   const est = t => (rent && t >= 1 && t <= 3) ? `<br><span style="font-size:15px;font-weight:500">估算：${f(rent)} × ${MULT[t]} ≈ <span class="key">${f(rent*MULT[t])}</span>／月，另加差餉（比現時多約 ${f(rent*MULT[t]-rent)}）</span>` : "";
 
-  const bands = `正常租金：${f(W[1]-1)} 或以下 ・ 2.5 倍：${f(W[1])} 起 ・ 3.5 倍：${f(W[2])} 起 ・ 4.5 倍：${f(W[3])} 起 ・ 遷出：超過 ${f(W[4])}`;
-  const incRow = ["入息", `${f(inc)}，約為公屋入息限額 ${f(pl)} 的 <b>${ratio.toFixed(2)} 倍</b><br><span class="sub">${n} 人家庭界線：${bands}</span>`];
+  const TIERS = [{n:"正常租金",from:0,to:W[1]-1,lv:0},{n:"2.5 倍",from:W[1],to:W[2]-1,lv:1},{n:"3.5 倍",from:W[2],to:W[3]-1,lv:2},{n:"4.5 倍",from:W[3],to:W[4],lv:3},{n:"遷出",from:W[4]+1,to:null,lv:4}];
+  const nextT = TIERS[tier + 1];
+  const toNext = tier <= 3 && nextT ? `距離「${nextT.n === "遷出" ? "須遷出" : nextT.n + "租金"}」界線 ${f(nextT.from)} 尚有 <b>${f(nextT.from - inc)}</b>。` : "";
+  const incRow = ["入息", `<b>${f(inc)}</b>，約為公屋入息限額 ${f(pl)} 的 <b>${ratio.toFixed(2)} 倍</b>` + mkTiers(TIERS, inc, W[4] * 1.2, wan) + `<span class="sub">${toNext}${n} 人家庭入息超過 ${f(W[4])} 須遷出。</span>`];
   let astMsg;
-  if (astOut) astMsg = `<span class="bad-t">${f(ast)}，已超過遷出界線 ${f(moveAst)}</span>`;
-  else if (ast > appAst) astMsg = `${f(ast)}，<span class="key">雖已高於申請公屋上限 ${f(appAst)}，但富戶政策下資產不會令租金增加</span>；只要不超過 <b>${f(moveAst)}</b>（入息限額 100 倍）便毋須遷出。`;
-  else astMsg = `${f(ast)}，未超過遷出界線 ${f(moveAst)}。資產只用於判斷是否須遷出，不影響租金級別。`;
+  const astBar = mkLimit("對比遷出界線", ast, moveAst, f);
+  if (astOut) astMsg = astBar + `<span class="bad-t">資產已超過遷出界線，須遷出。</span>`;
+  else if (ast > appAst) astMsg = astBar + `<span class="key">雖已高於申請公屋上限 ${f(appAst)}，但富戶政策下資產不會令租金增加</span>；只要不超過遷出界線（入息限額 100 倍）便毋須遷出。`;
+  else astMsg = astBar + `資產只用於判斷是否須遷出，不影響租金級別。`;
   const astRow = ["資產", astMsg];
 
   const commonNotes = [
@@ -1761,7 +1808,6 @@ $("#b_go").addEventListener("click", () => {
   const titles = ["毋須繳交額外租金", "須繳 2.5 倍淨租金", "須繳 3.5 倍淨租金", "須繳 4.5 倍淨租金"];
   const subs = ["入息不超過限額 2 倍", "入息超過限額 2 倍但不高於 3 倍", "入息超過限額 3 倍但不高於 4 倍", "入息超過限額 4 倍但不高於 5 倍"];
   const extra = [];
-  if (tier === 0) extra.push(`入息距離 2.5 倍租金界線 ${f(W[1])} 尚有 <b>${f(W[1]-inc)}</b>。`);
   if (tier === 3) extra.push("<span class='key'>連續兩個申報周期（共 4 年）處於此級別，須遷出公屋。</span>");
   const tail = tier >= 1 ? ["自願遷出的富戶可保留綠表資格 4 年，購買資助出售單位。"] : [];
   render(tier === 0 ? "r-ok" : tier === 3 ? "r-bad" : "r-warn", titles[tier], subs[tier], "應繳租金", rentText(tier) + est(tier), [incRow, astRow], [...extra, ...commonNotes, ...tail]);
