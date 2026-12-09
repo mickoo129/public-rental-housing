@@ -848,7 +848,7 @@ section.ph + section:not(.ph){padding-top:72px}
 .path-k{font-size:13px;font-weight:700;color:#fff;background:var(--mk-deep);padding:2px 10px;border-radius:6px}
 .path-band b{font-size:24px;color:var(--mk-deep)}
 .path-band small{flex-basis:100%;font-size:14px;color:var(--mk-muted)}
-.path-band + section{margin-top:8px!important}
+.path-band + section{margin-top:8px!important;padding-top:24px!important}
 details.more{padding:0}
 details.more>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:26px 26px 22px}
 details.more>summary::-webkit-details-marker{display:none}
@@ -861,7 +861,13 @@ details.more>ul{padding:0 26px 22px}
 .q-tool a{font-weight:700;color:var(--mk-brand-ink)}
 @media (max-width:1023px){.q-grid{grid-template-columns:1fr 1fr}.q-grid .q-card:last-child{grid-column:1/-1}}
 @media (max-width:680px){
-  .quick{padding-top:28px}
+  /* 手機：頁頭簡介縮短，令「速查」第一屏已經見到 */
+  .hero{padding-top:24px!important;padding-bottom:8px!important}
+  .hero .meta-row{display:block;margin-top:10px;font-size:13px;line-height:1.6}
+  .hero .meta-row span{display:inline}
+  .hero .meta-row span:before{display:none}
+  .hero .meta-row span+span:before{content:"・";display:inline;background:none;width:auto;height:auto;margin:0 2px;vertical-align:0}
+  .quick{padding-top:20px}
   .q-types{display:grid;grid-template-columns:1fr 1fr;width:100%}
   .q-types button:last-child{grid-column:1/-1}
   .q-n{width:100%}
