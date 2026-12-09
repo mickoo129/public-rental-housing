@@ -797,6 +797,107 @@ section.ph + section:not(.ph){padding-top:72px}
 #declare[data-view="all"] .app-only-note{color:var(--muted);font-size:14px}
 
 @media (max-width:420px){.stat,.stat+.stat{padding-left:16px;padding-right:16px}.stat .v{font-size:23px}} /* 手機：長數字（例如 $2,590,000）唔好撐出卡片 */
+/* ===== 2026-12：速查（申請公屋最常問的三件事）、兩條路分隔 ===== */
+.quick{padding-top:48px}
+.q-pick{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;margin:0 0 16px}
+.q-types{display:flex;flex-wrap:wrap;gap:8px}
+.q-types button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:52px;padding:8px 14px;border:1px solid var(--mk-line);border-radius:12px;background:#fff;color:var(--mk-ink);font:inherit;font-size:15px;font-weight:600;line-height:1.35;cursor:pointer;text-align:left}
+.q-types button small{font-size:12.5px;font-weight:500;color:var(--mk-muted)}
+.q-types button:hover{border-color:var(--mk-brand)}
+.q-types button[aria-pressed="true"]{background:var(--mk-brand-ink);border-color:var(--mk-brand-ink);color:#fff}
+.q-types button[aria-pressed="true"] small{color:#E6F6EE}
+.q-n{min-width:150px}
+.q-n1{height:46px;display:flex;align-items:center;font-size:17px;font-weight:600;color:var(--mk-ink)}
+.q-n1[hidden]{display:none}
+.q-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.q-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.q-card h3{display:flex;align-items:center;font-size:18px;color:var(--mk-deep)}
+.q-card h3 [class^="mk-ic-"]{color:var(--mk-brand-ink);width:22px;height:22px;margin-right:8px}
+.q-big{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q-big.one{grid-template-columns:1fr}
+.q-big>div{background:var(--mk-bg);border-radius:12px;padding:12px 14px;min-width:0}
+.q-k{display:block;font-size:13px;color:var(--mk-muted);font-weight:500}
+.q-big b{display:block;font-family:var(--mk-num);font-size:28px;font-weight:700;color:var(--mk-ink);letter-spacing:-.01em;margin-top:2px;line-height:1.2}
+.q-big b small{font-size:16px;font-weight:600;margin-left:3px}
+.q-note{margin:0;font-size:15px;color:var(--ink2);line-height:1.6}
+.q-src{margin:0;font-size:13px;color:var(--mk-muted);line-height:1.55}
+.q-note:empty{display:none}
+.q-more{font-size:14px;font-weight:600;color:var(--mk-brand-ink)}
+.q-btn{align-self:flex-start;margin-top:auto;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--mk-brand-fill);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.q-btn:hover{background:var(--mk-brand-ink)}
+.q-link{margin-top:auto;font-weight:700;color:var(--mk-brand-ink);font-size:15px}
+.q-seg{display:flex;gap:6px}
+.q-seg button{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--mk-line);background:#fff;font:inherit;font-size:15px;cursor:pointer;color:var(--ink2)}
+.q-seg button:hover{border-color:var(--mk-brand)}
+.q-seg button[aria-pressed="true"]{background:var(--mk-brand-ink);border-color:var(--mk-brand-ink);color:#fff;font-weight:600}
+.q-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.q-list[hidden]{display:none}
+.q-col h4{font-size:14px;margin:0 0 4px;color:var(--mk-brand-ink)}
+.q-col.no h4{color:var(--mk-muted)}
+.q-col ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--ink2);line-height:1.55}
+.q-col li{margin:3px 0}
+.q-warn{grid-column:1/-1;margin:0;font-size:14px;color:var(--mk-danger);font-weight:600;line-height:1.55}
+.q-when{grid-column:1/-1;margin:0;font-size:13.5px;color:var(--mk-muted)}
+.q-paths{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.q-path{display:block;padding:16px 20px;border-radius:14px;border:1px solid var(--mk-brand-line);background:var(--mk-brand-soft);color:var(--mk-ink);text-decoration:none!important}
+.q-path:hover{border-color:var(--mk-brand)}
+.q-path b{display:block;font-size:17px;color:var(--mk-deep)}
+.q-path b::after{content:" →"}
+.q-path span{font-size:14px;color:var(--ink2)}
+.path-band{margin:72px 0 0;padding:16px 0 4px;border-top:3px solid var(--mk-deep);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;scroll-margin-top:110px}
+.path-k{font-size:13px;font-weight:700;color:#fff;background:var(--mk-deep);padding:2px 10px;border-radius:6px}
+.path-band b{font-size:24px;color:var(--mk-deep)}
+.path-band small{flex-basis:100%;font-size:14px;color:var(--mk-muted)}
+.path-band + section{margin-top:8px!important}
+details.more{padding:0}
+details.more>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:26px 26px 22px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary h3{margin:0}
+details.more>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--mk-muted);border-bottom:2px solid var(--mk-muted);transform:rotate(45deg);align-self:center}
+details.more[open]>summary::after{transform:rotate(-135deg)}
+.more-k{font-size:13.5px;color:var(--mk-muted)}
+details.more>ul{padding:0 26px 22px}
+.q-tool{margin:14px 0 0}
+.q-tool a{font-weight:700;color:var(--mk-brand-ink)}
+@media (max-width:1023px){.q-grid{grid-template-columns:1fr 1fr}.q-grid .q-card:last-child{grid-column:1/-1}}
+@media (max-width:680px){
+  .quick{padding-top:28px}
+  .q-types{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .q-types button:last-child{grid-column:1/-1}
+  .q-n{width:100%}
+  .q-grid{grid-template-columns:1fr}
+  .q-card{padding:18px}
+  .q-big b{font-size:24px}
+  .q-list{grid-template-columns:1fr}
+  .q-paths{grid-template-columns:1fr}
+  .path-band{margin-top:56px}
+  .path-band b{font-size:21px}
+  details.more>summary{padding:20px 20px 16px}
+  details.more>ul{padding:0 20px 18px}
+}
+@media print{
+  .q-pick,.q-btn,.q-seg,.q-paths,.q-link,.q-more,.q-tool{display:none!important}
+  .q-list[hidden]{display:grid!important}
+  .q-list{margin-top:4px}
+  main>section.quick{break-before:avoid!important;padding-top:14px!important}
+  .q-grid{grid-template-columns:1fr 1fr!important;gap:8px}
+  .q-grid .q-card:last-child{grid-column:1/-1!important;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:start}
+  .q-grid .q-card:last-child h3{grid-column:1/-1}
+  .q-card{padding:12px;gap:6px;break-inside:avoid}
+  .q-big b{font-size:20px}
+  .q-list{gap:2px 12px}
+  .q-list[data-k=inc]::before,.q-list[data-k=ast]::before{grid-column:1/-1;font-weight:700;font-size:13px;color:var(--mk-deep)}
+  .q-list[data-k=inc]::before{content:"入息"}
+  .q-list[data-k=ast]::before{content:"資產"}
+  .q-col ul,.q-note,.q-warn{font-size:12px;line-height:1.45}
+  .q-col li{margin:1px 0}
+  main>section#journey{padding-top:20px!important}
+  .path-band{margin:0;padding-top:0;break-before:page;break-after:avoid}
+  main>.path-band + section{break-before:avoid!important;padding-top:10px!important}
+  details.more>ul{display:block}
+  details.more>summary::after{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -806,14 +907,14 @@ section.ph + section:not(.ph){padding-top:72px}
   <div class="wrap mk-bar">
     <div class="brand"><img class="mk-logo logo" src="favicon.svg" alt="" width="24" height="24"><span class="mk-name">公屋全程指南<small class="mk-sub">由申請、輪候到上樓及申報</small></span></div>
     <nav class="nav mk-tabs" id="nav">
-      <a href="#journey" class="mk-tab c0">總覽</a>
+      <a href="#quick" class="mk-tab c0">速查</a>
       <a href="#eligibility" class="mk-tab mk-cat-1 c1">申請資格</a>
       <a href="#types" class="mk-tab mk-cat-2 c2">申請類別</a>
       <a href="#process" class="mk-tab mk-cat-3 c3">申請流程</a>
       <a href="#declare" class="mk-tab mk-cat-4 c4">申報要求</a>
-      <a href="#living" class="mk-tab mk-cat-5 c5">上樓之後</a>
-      <a href="#review" class="mk-tab mk-cat-6 c6">定期審查</a>
-      <a href="#tools" class="mk-tab mk-cat-7 c7">快速計算</a>
+      <a href="#tools" class="mk-tab mk-cat-5 c5">快速計算</a>
+      <a href="#living" class="mk-tab mk-cat-6 c6">上樓之後</a>
+      <a href="#review" class="mk-tab mk-cat-7 c7">定期審查</a>
       <a href="#faq" class="mk-tab mk-cat-8 c8">常見問題</a>
     </nav>
     <div class="tools">
@@ -830,27 +931,91 @@ section.ph + section:not(.ph){padding-top:72px}
   <div class="kicker">公共租住房屋 ・ 2026/27 年度</div>
   <h1>公屋全程指南</h1>
   <p class="lead">由申請資格、輪候上樓，到入住後每兩年的申報及「富戶政策」審查。每個階段要做甚麼、要申報甚麼、以哪段時間計算，一頁看清。</p>
-  <div class="meta-row"><span>資料整理：2026 年 10 月</span><span>限額生效：2026 年 4 月 1 日</span><span>非官方整理，以房委會公布為準</span></div>
+  <div class="meta-row"><span>資料整理：2026 年 12 月</span><span>限額生效：2026 年 4 月 1 日</span><span>輪候時間：截至 2026 年 9 月底</span><span>非官方整理，以房委會公布為準</span></div>
 
-  <div class="stats">
-    <div class="stat"><div class="k">公屋綜合輪候時間</div><div class="v">4.8<small>年</small></div><div class="n">一般申請者・截至 2026 年 6 月</div></div>
-    <div class="stat"><div class="k">長者一人申請者</div><div class="v">3.9<small>年</small></div><div class="n">傳統公屋平均輪候時間</div></div>
-    <div class="stat"><div class="k">1 人家庭入息上限</div><div class="v">$13,230</div><div class="n">每月・資產上限 $295,000</div></div>
-    <div class="stat"><div class="k">富戶資產遷出界線</div><div class="v">$2,590,000</div><div class="n">3 人家庭・即入息限額 × 100</div></div>
-  </div>
 </div>
 
-<!-- PERSONA -->
-<section class="no-print">
-  <div class="sec-head"><div class="sec-no">導讀</div><div><h2>按你的情況閱讀</h2><p>選擇最接近的情況，直接跳到相關部分。</p></div></div>
-  <div class="persona">
-    <a class="pcard sa" href="#eligibility"><div class="stage">申請前</div><h3>準備申請</h3><p>是否合資格、入息及資產上限是多少。</p><span class="go">申請資格 →</span></a>
-    <a class="pcard sa" href="#types"><div class="stage">申請前</div><h3>單身人士</h3><p>非長者一人申請按「配額及計分制」排隊。</p><span class="go">計分方法 →</span></a>
-    <a class="pcard sa" href="#types"><div class="stage">申請前</div><h3>長者或與長者同住</h3><p>高齡單身、天倫樂等優先配屋計劃。</p><span class="go">優先計劃 →</span></a>
-    <a class="pcard sb" href="#declare"><div class="stage">輪候中</div><h3>準備詳細資格審查</h3><p>入息以哪段時間計、資產以哪天估值、要帶甚麼文件。</p><span class="go">申報要求 →</span></a>
-    <a class="pcard sc" href="#living"><div class="stage">租住中</div><h3>剛剛上樓</h3><p>租金、戶籍、扣分制，以及第一次申報何時到。</p><span class="go">上樓之後 →</span></a>
-    <a class="pcard sc" href="#review"><div class="stage">租住中</div><h3>已住公屋多年</h3><p>住滿 10 年後的富戶申報、額外租金及遷出條件。</p><span class="go">定期審查 →</span></a>
+<!-- QUICK：申請公屋最常問的三件事 -->
+<section id="quick" class="quick">
+  <div class="sec-head"><div class="sec-no">速查</div><div><h2>申請公屋最常問的三件事</h2><p>先選擇申請人類型，即時看到入息及資產上限、大約要等多久，以及甚麼要計、甚麼不用計。</p></div></div>
+
+  <div class="q-pick">
+    <div class="q-types" role="group" aria-label="申請人類型">
+      <button type="button" data-t="young" aria-pressed="false">非長者單身<small>18 至 59 歲</small></button>
+      <button type="button" data-t="eld1" aria-pressed="false">長者單身<small>58 歲或以上</small></button>
+      <button type="button" data-t="eldall" aria-pressed="false">兩位或以上長者<small>全部 60 歲或以上</small></button>
+      <button type="button" data-t="eldfam" aria-pressed="false">長者與家人同住<small>有成員未滿 60 歲</small></button>
+      <button type="button" data-t="fam" aria-pressed="true">一般家庭<small>2 人或以上</small></button>
+    </div>
+    <div class="field q-n"><label for="q_n">家庭人數</label><select id="q_n"></select><div class="q-n1" id="q_n1" hidden>1 人</div></div>
   </div>
+
+  <div class="q-grid">
+    <article class="q-card">
+      <h3><i class="mk-ic-wallet" aria-hidden="true"></i>我符合資格嗎？</h3>
+      <div class="q-big" aria-live="polite">
+        <div><span class="q-k">每月入息上限</span><b id="q_inc">—</b></div>
+        <div><span class="q-k">資產上限</span><b id="q_ast">—</b></div>
+      </div>
+      <p class="q-note" id="q_note"></p>
+      <p class="q-src">2026/27 年度限額，入息指扣除強制性強積金供款後的全家總收入。兩樣都要符合，而且全家在香港不可擁有住宅物業。</p>
+      <a class="q-more" href="#eligibility">看 1 至 10 人的完整限額表 →</a>
+      <button type="button" class="q-btn" id="q_calc">輸入自己的數字計算 →</button>
+    </article>
+    <article class="q-card">
+      <h3><i class="mk-ic-hourglass" aria-hidden="true"></i>要等多久？</h3>
+      <div class="q-big one" aria-live="polite"><div><span class="q-k" id="q_wk">平均輪候時間</span><b id="q_wait">—</b></div></div>
+      <p class="q-note" id="q_queue"></p>
+      <p class="q-src">房屋局數字，截至 2026 年 9 月底，是過去 12 個月獲安排上樓者的平均數，實際時間視乎選區及家庭人數。</p>
+      <a class="q-link" id="q_wlink" href="#types">看各類申請的排隊方式 →</a>
+    </article>
+    <article class="q-card">
+      <h3><i class="mk-ic-list-details" aria-hidden="true"></i>甚麼要計、甚麼不用計？</h3>
+      <div class="q-seg" role="group" aria-label="選擇入息或資產">
+        <button type="button" data-k="inc" aria-pressed="true">入息</button>
+        <button type="button" data-k="ast" aria-pressed="false">資產</button>
+      </div>
+      <div class="q-list" data-k="inc">
+        <div class="q-col"><h4>要計</h4><ul>
+          <li>工資、津貼、超時補薪、佣金</li>
+          <li>花紅、雙糧（按 12 個月平均）</li>
+          <li>自僱或生意收入</li>
+          <li>租金收入</li>
+          <li>利息、股息、保險紅利</li>
+          <li>親友資助、贍養費、長俸</li>
+        </ul></div>
+        <div class="q-col no"><h4>不計／可扣除</h4><ul>
+          <li>強制性強積金供款</li>
+          <li>高齡津貼、長者生活津貼、傷殘津貼</li>
+          <li>在職家庭津貼</li>
+        </ul></div>
+        <p class="q-warn">自願性強積金供款、債務及分期還款不可扣除。</p>
+        <p class="q-when">計算期：固定工資看簽表前最後一個月；不固定收入看近 6 個月平均。</p>
+      </div>
+      <div class="q-list" data-k="ast" hidden>
+        <div class="q-col"><h4>要計</h4><ul>
+          <li>所有銀行戶口結餘（不論金額）</li>
+          <li>現金 $5,000 以上（包括電子錢包）</li>
+          <li>股票、基金、債券、黃金</li>
+          <li>儲蓄或投資保險的現金價值</li>
+          <li>借給別人而未收回的錢</li>
+          <li>車輛、的士或小巴牌照、生意權益</li>
+          <li>車位、舖位等非住宅物業，及香港以外的物業</li>
+        </ul></div>
+        <div class="q-col no"><h4>不計／可扣除</h4><ul>
+          <li>因意外喪失工作能力而收到的一筆過賠償</li>
+        </ul></div>
+        <p class="q-warn">已收取的退休金（包括強積金）不可扣除，要當存款申報。擁有香港住宅物業即不符合申請資格。</p>
+        <p class="q-when">計算日：簽署申請表前一日的結餘；詳細資格審查時再計一次。</p>
+      </div>
+      <a class="q-link" href="#declare" data-goview="app">詳細計法及以哪段時間計 →</a>
+    </article>
+  </div>
+
+  <nav class="q-paths" aria-label="按身份閱讀">
+    <a href="#path-apply" class="q-path"><b>我準備申請公屋</b><span>申請資格、申請類別、流程、申報要求、計算</span></a>
+    <a href="#path-tenant" class="q-path"><b>我已住在公屋</b><span>上樓之後、每兩年申報、富戶政策</span></a>
+  </nav>
 </section>
 
 <!-- JOURNEY -->
@@ -871,6 +1036,8 @@ section.ph + section:not(.ph){padding-top:72px}
   </div>
 </section>
 
+<div class="path-band" id="path-apply"><span class="path-k">第一部分</span><b>準備申請公屋</b><small>申請資格 → 申請類別 → 申請流程 → 申報要求 → 計算</small></div>
+
 <!-- ELIGIBILITY -->
 <section id="eligibility" class="ph c1">
   <div class="sec-head"><div class="sec-no">01 資格</div><div><h2>申請資格</h2><p>遞表時要符合；到詳細資格審查及配屋時，須<span class="key">再次符合當時的限額</span>。</p></div></div>
@@ -888,8 +1055,8 @@ section.ph + section:not(.ph){padding-top:72px}
       </ul>
     </div>
     <div class="stack">
-      <div class="card top tc-coral">
-        <h3>一般不能申請的人士</h3>
+      <details class="card top tc-coral more">
+        <summary><h3>一般不能申請的人士</h3><span class="more-k">5 類，按此查看</span></summary>
         <ul class="checks x">
           <li><b>現有公屋或房協出租屋邨租戶及其戶籍成員</b></li>
           <li><b>資助房屋業主或曾享用資助置業的人士及其配偶</b><span>如居屋、租置計劃、置業貸款等。前業主在破產、依靠綜援、家庭破裂等特殊情況下，房委會可酌情處理。</span></li>
@@ -897,7 +1064,7 @@ section.ph + section:not(.ph){padding-top:72px}
           <li><b>曾無理拒絕三次配屋而被取消申請</b><span>取消日期起計 <span class="key">1 年內</span>不得再申請。</span></li>
           <li><b>申請時作虛假陳述被取消申請</b><span>由取消日期起計 <span class="key">5 年內不得再申請</span>。</span></li>
         </ul>
-      </div>
+      </details>
       <div class="note"><p><span class="nt">申請費用全免</span>可網上申請，或於屋邨辦事處、房屋署申請分組、各區民政諮詢中心索取表格。查詢熱線 2712 2712。</p></div>
     </div>
   </div>
@@ -1070,9 +1237,63 @@ section.ph + section:not(.ph){padding-top:72px}
   </div>
 </section>
 
+<!-- TOOLS -->
+<section id="tools" class="ph c5">
+  <div class="sec-head"><div class="sec-no">05 計算</div><div><h2>快速初步評估</h2><p>只供參考，最終以房委會審核為準。</p></div></div>
+  <div class="card">
+    <div class="seg" role="group" aria-label="計算項目">
+      <button type="button" class="on" data-pane="p1" aria-pressed="true">申請資格</button>
+      <button type="button" data-pane="p2" aria-pressed="false">現有租戶富戶評估</button>
+      <button type="button" data-pane="p3" aria-pressed="false">單身人士計分</button>
+    </div>
+
+    <div class="pane on" id="p1">
+      <div class="form">
+        <div class="field"><label for="a_n">家庭人數</label><select id="a_n"></select></div>
+        <div class="field"><label for="a_i">每月家庭總入息（$）</label><input id="a_i" type="number" inputmode="numeric" min="0" placeholder="例如 25000"><div class="hint">扣除強制性強積金供款後</div></div>
+        <div class="field"><label for="a_a">家庭總資產淨值（$）</label><input id="a_a" type="number" inputmode="numeric" min="0" placeholder="例如 300000"><div class="hint">存款、現金、投資、保險現金價值、車輛等</div></div>
+        <div class="field"><label>其他情況</label><label class="chk"><input type="checkbox" id="a_e"> 所有成員均年滿 60 歲</label><label class="chk"><input type="checkbox" id="a_p"> 有成員擁有香港住宅物業</label></div>
+      </div>
+      <button class="btn" id="a_go">評估</button>
+      <p class="tnote">按 <b>2026/27 年度限額</b>計算（2026 年 4 月 1 日起生效，每年 4 月更新）。入息計法：固定薪金計簽表前最後一個完整月；不固定收入計<mark>近 6 個月平均</mark>；花紅雙糧計<mark>近 12 個月</mark>攤分。資產以<mark>簽表前一日</mark>結餘計。</p>
+      <div class="result" id="a_res"></div>
+    </div>
+
+    <div class="pane" id="p2">
+      <div class="form">
+        <div class="field"><label for="b_y">已入住公屋年期</label><select id="b_y"><option value="ge10">已住滿 10 年</option><option value="lt10">未住滿 10 年</option><option value="nl">經「批出新租約」或「租約事務管理」政策獲批（不論年期）</option></select><div class="hint">住滿 10 年才須按富戶政策申報入息及資產</div></div>
+        <div class="field"><label for="b_n">戶籍人數</label><select id="b_n"></select></div>
+        <div class="field"><label for="b_i">每月家庭總入息（$）</label><input id="b_i" type="number" inputmode="numeric" min="0" placeholder="例如 60000"><div class="hint">全戶成員稅前收入，扣除強制性強積金</div></div>
+        <div class="field"><label for="b_a">家庭總資產淨值（$）</label><input id="b_a" type="number" inputmode="numeric" min="0" placeholder="例如 800000"><div class="hint">存款、現金、投資、保險現金價值、車輛、物業等</div></div>
+        <div class="field"><label for="b_r">現時每月淨租金（$，選填）</label><input id="b_r" type="number" inputmode="numeric" min="0" placeholder="例如 2500"><div class="hint">填寫後會估算額外租金金額（未計差餉）</div></div>
+        <div class="field"><label>其他情況</label>
+          <label class="chk"><input type="checkbox" id="b_e"> 全戶獲豁免（全部年滿 60 歲／領綜援／合資格領傷殘津貼）</label>
+          <label class="chk"><input type="checkbox" id="b_55"> 1 至 3 人家庭，所有成員年逾 55 歲</label>
+          <label class="chk"><input type="checkbox" id="b_p"> 有成員擁有香港住宅物業</label></div>
+      </div>
+      <button class="btn" id="b_go">評估</button>
+      <div class="result" id="b_res"></div>
+    </div>
+
+    <div class="pane" id="p3">
+      <div class="form">
+        <div class="field"><label for="s_age">遞交申請時年齡</label><input id="s_age" type="number" inputmode="numeric" min="18" max="59" placeholder="例如 30"><div class="hint">只適用於 18 至 59 歲非長者一人申請</div></div>
+        <div class="field"><label for="s_m">已輪候月數</label><input id="s_m" type="number" inputmode="numeric" min="0" placeholder="例如 36"><div class="hint">由登記日起計；未申請填 0</div></div>
+        <div class="field"><label>其他情況</label><label class="chk"><input type="checkbox" id="s_prh"> 現時與家人同住公屋</label></div>
+      </div>
+      <button class="btn" id="s_go">計分</button>
+      <p class="tnote">計分方法：遞交申請時 18 歲為 0 分，每大 1 歲加 9 分；輪候每滿 1 個月加 1 分；年屆 45 歲一次過加 60 分；現居公屋扣 30 分。2024/25 年度獲安排詳細資格審查的分數為 <b>444 分</b>，<mark>分數線每年都會變動</mark>，只供參考。</p>
+      <div class="result" id="s_res"></div>
+    </div>
+  </div>
+  <div class="note mk-no-print" style="margin-top:16px"><p><span class="nt">家中有 65 歲或以上長者？</span>公屋與長生津的入息及資產計法不同。可用「長者公屋＋長生津計算機」一次過查看兩邊資格及相差多少。 <a href="https://elderly-housing-calc.netlify.app/" target="_blank" rel="noopener"><b>開啟計算機 ↗</b></a></p></div>
+</section>
+
+<div class="path-band" id="path-tenant"><span class="path-k">第二部分</span><b>已住在公屋</b><small>上樓之後 → 每兩年申報 → 富戶政策</small></div>
+
 <!-- LIVING -->
-<section id="living" class="ph c5">
-  <div class="sec-head"><div class="sec-no">05 上樓</div><div><h2>上樓之後的基本責任</h2><p>租金、戶籍與屋邨管理，是入住初期最常見的問題。</p></div></div>
+<section id="living" class="ph c6">
+  <div class="sec-head"><div class="sec-no">06 上樓</div><div><h2>上樓之後的基本責任</h2><p>租金、戶籍與屋邨管理，是入住初期最常見的問題。</p></div></div>
   <div class="grid3">
     <div class="card top tc-green"><h3>租金</h3>
       <p>租金已包括差餉、管理費及維修保養費，每兩年按租戶整體收入變動檢討一次。</p>
@@ -1090,8 +1311,8 @@ section.ph + section:not(.ph){padding-top:72px}
 </section>
 
 <!-- REVIEW -->
-<section id="review" class="ph c6">
-  <div class="sec-head"><div class="sec-no">06 審查</div><div><h2>入住後的申報時間表</h2><p>申報表每年 4 月及 10 月分批發出，按入住年期決定要報甚麼。</p></div></div>
+<section id="review" class="ph c7">
+  <div class="sec-head"><div class="sec-no">07 審查</div><div><h2>入住後的申報時間表</h2><p>申報表每年 4 月及 10 月分批發出，按入住年期決定要報甚麼。</p></div></div>
 
   <div class="rt">
     <div class="rt-row"><div class="when">入住第 2 至 10 年<small>每兩年一次</small></div>
@@ -1152,61 +1373,10 @@ section.ph + section:not(.ph){padding-top:72px}
       <tbody id="wellOffTable"></tbody>
     </table>
   </div>
+  <p class="q-tool"><a href="#tools" data-gopane="p2"><i class="mk-ic-calculator" aria-hidden="true"></i>用「現有租戶富戶評估」估算自己的租金級別 →</a></p>
   <p class="tnote">所有成員年逾 55 歲的 1 至 3 人家庭，資產淨值限額為 $3,210,000。家人離世、危疾、工傷所得的一筆過賠償，或一筆過退休金，可從資產中扣除。</p>
 
   <div class="note" style="margin-top:20px"><p><span class="nt">「擁有香港住宅物業」的範圍</span>包括與他人共同擁有、已簽臨時買賣協議、未落成樓花、認可天台構築物、丁屋批地、持有擁有住宅的公司過半股權，以及作為包含香港住宅物業的遺產受益人。任何戶籍成員擁有，整戶均受影響。因離婚或繼承等法律程序取得而無法放棄的權益，房屋署可酌情處理。</p></div>
-</section>
-
-<!-- TOOLS -->
-<section id="tools" class="ph c7">
-  <div class="sec-head"><div class="sec-no">07 計算</div><div><h2>快速初步評估</h2><p>只供參考，最終以房委會審核為準。</p></div></div>
-  <div class="card">
-    <div class="seg" role="group" aria-label="計算項目">
-      <button type="button" class="on" data-pane="p1" aria-pressed="true">申請資格</button>
-      <button type="button" data-pane="p2" aria-pressed="false">現有租戶富戶評估</button>
-      <button type="button" data-pane="p3" aria-pressed="false">單身人士計分</button>
-    </div>
-
-    <div class="pane on" id="p1">
-      <div class="form">
-        <div class="field"><label for="a_n">家庭人數</label><select id="a_n"></select></div>
-        <div class="field"><label for="a_i">每月家庭總入息（$）</label><input id="a_i" type="number" inputmode="numeric" min="0" placeholder="例如 25000"><div class="hint">扣除強制性強積金供款後</div></div>
-        <div class="field"><label for="a_a">家庭總資產淨值（$）</label><input id="a_a" type="number" inputmode="numeric" min="0" placeholder="例如 300000"><div class="hint">存款、現金、投資、保險現金價值、車輛等</div></div>
-        <div class="field"><label>其他情況</label><label class="chk"><input type="checkbox" id="a_e"> 所有成員均年滿 60 歲</label><label class="chk"><input type="checkbox" id="a_p"> 有成員擁有香港住宅物業</label></div>
-      </div>
-      <button class="btn" id="a_go">評估</button>
-      <p class="tnote">按 <b>2026/27 年度限額</b>計算（2026 年 4 月 1 日起生效，每年 4 月更新）。入息計法：固定薪金計簽表前最後一個完整月；不固定收入計<mark>近 6 個月平均</mark>；花紅雙糧計<mark>近 12 個月</mark>攤分。資產以<mark>簽表前一日</mark>結餘計。</p>
-      <div class="result" id="a_res"></div>
-    </div>
-
-    <div class="pane" id="p2">
-      <div class="form">
-        <div class="field"><label for="b_y">已入住公屋年期</label><select id="b_y"><option value="ge10">已住滿 10 年</option><option value="lt10">未住滿 10 年</option><option value="nl">經「批出新租約」或「租約事務管理」政策獲批（不論年期）</option></select><div class="hint">住滿 10 年才須按富戶政策申報入息及資產</div></div>
-        <div class="field"><label for="b_n">戶籍人數</label><select id="b_n"></select></div>
-        <div class="field"><label for="b_i">每月家庭總入息（$）</label><input id="b_i" type="number" inputmode="numeric" min="0" placeholder="例如 60000"><div class="hint">全戶成員稅前收入，扣除強制性強積金</div></div>
-        <div class="field"><label for="b_a">家庭總資產淨值（$）</label><input id="b_a" type="number" inputmode="numeric" min="0" placeholder="例如 800000"><div class="hint">存款、現金、投資、保險現金價值、車輛、物業等</div></div>
-        <div class="field"><label for="b_r">現時每月淨租金（$，選填）</label><input id="b_r" type="number" inputmode="numeric" min="0" placeholder="例如 2500"><div class="hint">填寫後會估算額外租金金額（未計差餉）</div></div>
-        <div class="field"><label>其他情況</label>
-          <label class="chk"><input type="checkbox" id="b_e"> 全戶獲豁免（全部年滿 60 歲／領綜援／合資格領傷殘津貼）</label>
-          <label class="chk"><input type="checkbox" id="b_55"> 1 至 3 人家庭，所有成員年逾 55 歲</label>
-          <label class="chk"><input type="checkbox" id="b_p"> 有成員擁有香港住宅物業</label></div>
-      </div>
-      <button class="btn" id="b_go">評估</button>
-      <div class="result" id="b_res"></div>
-    </div>
-
-    <div class="pane" id="p3">
-      <div class="form">
-        <div class="field"><label for="s_age">遞交申請時年齡</label><input id="s_age" type="number" inputmode="numeric" min="18" max="59" placeholder="例如 30"><div class="hint">只適用於 18 至 59 歲非長者一人申請</div></div>
-        <div class="field"><label for="s_m">已輪候月數</label><input id="s_m" type="number" inputmode="numeric" min="0" placeholder="例如 36"><div class="hint">由登記日起計；未申請填 0</div></div>
-        <div class="field"><label>其他情況</label><label class="chk"><input type="checkbox" id="s_prh"> 現時與家人同住公屋</label></div>
-      </div>
-      <button class="btn" id="s_go">計分</button>
-      <p class="tnote">計分方法：遞交申請時 18 歲為 0 分，每大 1 歲加 9 分；輪候每滿 1 個月加 1 分；年屆 45 歲一次過加 60 分；現居公屋扣 30 分。2024/25 年度獲安排詳細資格審查的分數為 <b>444 分</b>，<mark>分數線每年都會變動</mark>，只供參考。</p>
-      <div class="result" id="s_res"></div>
-    </div>
-  </div>
-  <div class="note mk-no-print" style="margin-top:16px"><p><span class="nt">家中有 65 歲或以上長者？</span>公屋與長生津的入息及資產計法不同。可用「長者公屋＋長生津計算機」一次過查看兩邊資格及相差多少。 <a href="https://elderly-housing-calc.netlify.app/" target="_blank" rel="noopener"><b>開啟計算機 ↗</b></a></p></div>
 </section>
 
 <!-- ADVICE -->
@@ -1245,7 +1415,7 @@ section.ph + section:not(.ph){padding-top:72px}
   <details><summary><span class="ftag">申報</span>儲蓄保單退保後，再用這筆錢買另一份儲蓄保單，怎樣申報？</summary><div class="ans"><p>儲蓄或投資保單本身就是<span class="key">須申報的資產</span>，由現金轉成保單，資產並不會因此消失。</p><p class="sub">以下以 4 月周期為例；10 月周期把日期換成 10 月 31 日即可。</p><p>如 3 月退保、4 月 30 日前已買入新保單，申報時須填報<mark>新保單於 4 月 30 日的保單價值</mark>（現金價值，連累積紅利及利息），而不是已繳保費；數字以保險公司提供的資料為準，並須保留退保及新保單文件備查。</p><p>退保前 12 個月內派發的紅利或利息，屬入息，須攤分計入。退保時的終期紅利如何處理，建議向屋邨辦事處確認。退保款不屬可扣除的一筆過退休金或賠償。</p><p class="sub">購買保單應按保障及儲蓄需要決定；如目的是壓低公屋申報的資產數字，有可能被視為虛假陳述。</p></div></details>
   <details><summary><span class="ftag">申報</span>申報前把錢轉給親友，是否就不用申報？</summary><div class="ans"><p>不一定。<span class="key">借給他人而未收回的款項，屬須申報的資產</span>。房屋署抽查時可要求提供銀行紀錄，申報前的大額轉賬可能被追問去向。</p><p>為符合限額而隱瞞資產，屬虛假陳述：<span class="key">最高罰款 $50,000 及監禁 6 個月</span>，另須補交最高三倍少付租金，房委會亦可終止租約，5 年內不得申請公屋。</p></div></details>
   <details><summary><span class="ftag f2">申請</span>配屋可以拒絕多少次？</summary><div class="ans"><p>一般申請者會逐一獲得最多<b>三次</b>配屋建議。<span class="key">三次都拒絕而沒有房屋署接納的理由，申請會被取消，並要在取消日期一年後才可重新申請</span>，輪候時間亦要重新計算。</p></div></details>
-  <details><summary><span class="ftag f2">申請</span>平均輪候 4.8 年，是否代表一定等 4.8 年？</summary><div class="ans"><p>不是。這是過去 12 個月獲安排上樓（包括傳統公屋及簡約公屋）的一般申請者平均數。只計傳統公屋為 5.5 年；非長者一人申請不適用。實際等候視乎選區、家庭人數及單位供應。</p></div></details>
+  <details><summary><span class="ftag f2">申請</span>平均輪候 4.4 年，是否代表一定等 4.4 年？</summary><div class="ans"><p>不是。這是截至 2026 年 9 月底、過去 12 個月獲安排上樓（包括傳統公屋及簡約公屋）的一般申請者平均數。只計傳統公屋為 5.3 年；長者一人申請者為 3.9 年；非長者一人申請按分數排隊，不適用。實際等候視乎選區、家庭人數及單位供應。</p></div></details>
   <details><summary><span class="ftag f2">申請</span>輪候期間收入增加超出上限怎麼辦？</summary><div class="ans"><p>須書面通知房屋署。詳細資格審查時須符合當時限額，超標的申請可被取消。限額每年 4 月檢討。</p></div></details>
   <details><summary><span class="ftag f2">申請</span>非長者一人申請大約何時有機會上樓？</summary><div class="ans"><p>按分數而非年期。2024/25 年度獲安排詳細資格審查的分數為 444 分，獲配者介乎 50 至 59 歲。</p></div></details>
   <details><summary><span class="ftag f3">租戶</span>哪些住戶毋須申報入息及資產？</summary><div class="ans"><p>所有成員年滿 60 歲、全部領取綜援、全部合資格領取傷殘津貼，或屬以上組合的住戶，只須每兩年申報居住情況。</p></div></details>
@@ -1277,7 +1447,8 @@ section.ph + section:not(.ph){padding-top:72px}
       <a href="https://www.housingauthority.gov.hk/tc/common/pdf/public-housing/tenancy-matters/income-and-asset-declaration/HD1120C%20(Rev.%204-2026).pdf" target="_blank" rel="noopener">房委會：富戶政策入息及資產淨值限額（HD1120C）</a>
       <a href="https://www.housingauthority.gov.hk/tc/common/pdf/public-housing/tenancy-matters/income-and-asset-declaration/QA%28Chi%29-Apr%2026.pdf" target="_blank" rel="noopener">房委會：住戶申報常見問題（2026 年 4 月）</a>
       <a href="https://www.housingauthority.gov.hk/tc/common/pdf/public-housing/tenancy-matters/income-and-asset-declaration/Guidelines%20for%20OP%20form(Chi)(April%202026).pdf" target="_blank" rel="noopener">房委會：居住情況申報表填寫指引（2026 年 4 月）</a>
-      <a href="https://www.hb.gov.hk/tc/publications/housing/cwt/index.html" target="_blank" rel="noopener">房屋局：公屋綜合輪候時間（截至 2026 年 6 月）</a>
+      <a href="https://www.hb.gov.hk/tc/publications/housing/cwt/index.html" target="_blank" rel="noopener">房屋局：公屋綜合輪候時間（截至 2026 年 9 月底）</a>
+      <a href="https://www.info.gov.hk/gia/general/202611/20/P2026112000309.htm" target="_blank" rel="noopener">政府新聞公報：公屋綜合輪候時間（2026 年 11 月 20 日）</a>
       <a href="https://www.districtcouncils.gov.hk/tw/doc/2024_2027/tc/dc_meetings_doc/32059/TWDC_Paper_No_22_2526.pdf" target="_blank" rel="noopener">房屋署：「富戶政策」調整重點及申報安排</a>
       <a href="https://www.stheadline.com/society/3596654/" target="_blank" rel="noopener">2026 年公屋租金檢討：10 月 1 日起加租 2.04%</a>
     </div>
@@ -1338,7 +1509,7 @@ document.querySelectorAll("table.bycount").forEach(t => {
   const pick = document.createElement("label"); pick.className = "cnt-pick";
   pick.innerHTML = '家庭人數 <select>' + LIMITS.map(r => `<option value="${r[0]}">${label(r[0])}</option>`).join("") + '<option value="all">全部顯示</option></select>';
   t.closest(".tbl-wrap").before(pick);
-  const sel = pick.querySelector("select"); sel.value = "3";
+  const sel = pick.querySelector("select"); sel.value = "all";
   const apply = () => { t.classList.toggle("all", sel.value === "all"); [...t.tBodies[0].rows].forEach((r, i) => r.classList.toggle("sel", String(i + 1) === sel.value)); };
   sel.addEventListener("change", apply); apply();
 });
@@ -1434,6 +1605,72 @@ function mkShare(url){
     function(){ window.prompt('複製呢條連結：', url); });
 }
 function mkToast(msg){ var t = document.createElement('div'); t.className = 'mk-toast'; t.setAttribute('role','status'); t.textContent = msg; (document.querySelector('dialog[open]') || document.body).appendChild(t); setTimeout(function(){ t.remove(); }, 2400); }
+
+/* ===== 速查：申請人類型 → 限額、輪候時間 ===== */
+const WAIT = { comp: "4.4", trad: "5.3", eld: "3.9", asof: "2026 年 9 月底" };   /* 房屋局 2026-11-20 公布 */
+const QT = {
+  young:  { fixed: 1, x: 1, note: "按 1 人計算。", wk: "排隊方式", wait: "按分數",
+            queue: "非長者一人申請按「配額及計分制」排隊，看分數而不看輪候年期。2024/25 年度分數線為 " + QPS_CUT + " 分。",
+            link: ["#tools", "p3", "計算自己的分數 →"] },
+  eld1:   { fixed: 1, x: 2, note: "年滿 60 歲，資產上限是一般的兩倍。", wk: "長者一人申請者（傳統公屋）", wait: WAIT.eld + "<small>年</small>",
+            queue: "「高齡單身人士優先配屋計劃」：58 歲可申請，配屋時須年滿 60 歲，一般較早獲處理。",
+            link: ["#types", null, "看長者優先計劃 →"] },
+  eldall: { def: 2, x: 2, note: "所有成員年滿 60 歲，資產上限是一般的兩倍。", wk: "一般申請者綜合輪候時間", wait: WAIT.comp + "<small>年</small>",
+            queue: "按登記日期排隊；兩位或以上長者共住，可申請「共享頤年」優先配屋。只計傳統公屋為 " + WAIT.trad + " 年。",
+            link: ["#types", null, "看長者優先計劃 →"] },
+  eldfam: { def: 3, x: 1, note: "只要有一位成員未滿 60 歲，資產上限便不會加倍。", wk: "一般申請者綜合輪候時間", wait: WAIT.comp + "<small>年</small>",
+            queue: "與 60 歲或以上父母同住，可申請「天倫樂優先配屋」，約提早 6 個月處理。只計傳統公屋為 " + WAIT.trad + " 年。",
+            link: ["#types", null, "看天倫樂優先配屋 →"] },
+  fam:    { def: 4, x: 1, note: "", wk: "一般申請者綜合輪候時間", wait: WAIT.comp + "<small>年</small>",
+            queue: "按登記日期排隊。家中有一歲或以下嬰兒，可申請「家有初生」，縮減一年輪候時間。只計傳統公屋為 " + WAIT.trad + " 年。",
+            link: ["#types", null, "看各類申請的排隊方式 →"] }
+};
+let qType = "fam";
+const qn = $("#q_n");
+qn.innerHTML = LIMITS.filter(r => r[0] >= 2).map(r => `<option value="${r[0]}">${label(r[0])}</option>`).join("");
+function qRender(){
+  const t = QT[qType];
+  const n = t.fixed || +qn.value;
+  qn.hidden = !!t.fixed; $("#q_n1").hidden = !t.fixed;
+  qn.closest(".q-n").querySelector("label").htmlFor = t.fixed ? "" : "q_n";
+  const L = LIMITS[n - 1];
+  $("#q_inc").textContent = f(L[1]);
+  $("#q_ast").innerHTML = f(L[3] * t.x) + (t.x === 2 ? "<small>（兩倍）</small>" : "");
+  $("#q_note").textContent = t.note;
+  $("#q_wk").textContent = t.wk;
+  $("#q_wait").innerHTML = t.wait;
+  $("#q_queue").textContent = t.queue;
+  const a = $("#q_wlink"); a.setAttribute("href", t.link[0]); a.textContent = t.link[2];
+  if (t.link[1]) a.dataset.gopane = t.link[1]; else delete a.dataset.gopane;
+}
+document.querySelectorAll(".q-types button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".q-types button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  qType = b.dataset.t;
+  if (QT[qType].def) qn.value = String(QT[qType].def);
+  qRender();
+}));
+qn.addEventListener("change", qRender);
+document.querySelectorAll(".q-seg button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".q-seg button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  document.querySelectorAll(".q-list").forEach(l => l.hidden = l.dataset.k !== b.dataset.k);
+}));
+/* 撳連結時順手開返對應計算器／申報要求視圖 */
+function openPane(id){ const tab = document.querySelector(`.seg button[data-pane="${id}"]`); if (tab) tab.click(); }
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a[data-gopane], a[data-goview]");
+  if (!a) return;
+  if (a.dataset.gopane) openPane(a.dataset.gopane);
+  if (a.dataset.goview) { const v = document.querySelector(`.view-pick button[data-view="${a.dataset.goview}"]`); if (v) v.click(); }
+});
+$("#q_calc").addEventListener("click", () => {
+  const t = QT[qType], n = t.fixed || +qn.value;
+  openPane("p1");
+  $("#a_n").value = String(n);
+  const e = $("#a_e"); if (e.checked !== (t.x === 2)) { e.checked = t.x === 2; e.closest(".chk") && e.closest(".chk").classList.toggle("on", e.checked); }
+  document.getElementById("tools").scrollIntoView({ behavior: "smooth" });
+  setTimeout(() => $("#a_i").focus({ preventScroll: true }), 400);
+});
+qn.value = "4"; qRender();
 
 function show(el, cls, title, lines){
   el.className = "result show " + cls;
