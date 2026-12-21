@@ -745,7 +745,7 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
 .mk-pask-btn:hover{border-color:var(--mk-brand)}
 .mk-pask-x{display:block;margin:4px auto 0;padding:8px 16px;border:0;background:none;font:inherit;font-size:14px;color:var(--mk-muted);cursor:pointer;min-height:40px}
 /* ---- 要計／不用計一覽（2026 年 12 月，長生津指南長者試用後定）：社會福利工具講「邊啲計入息、邊啲計資產、邊啲唔使計」 ----
-   基本版 .mk-ct：左「要計」（分資產／每月入息）、右「不用計」（可加「可以扣除」一組）。對照版 .mk-ctx：兩個計劃並排，每項兩粒膠囊。
+   基本版 .mk-ct：上下兩段 .mk-ct-sec（資產、每月入息），每段左「要計」、右「不用計」（可加「可以扣除」一組）。對照版 .mk-ctx：兩個計劃並排，每項兩粒膠囊。
    橙色＝要計、綠色＝不用計（喺呢度唔代表人壽）；一定有字同 icon，唔淨靠顏色。字刻意大（長者）。 */
 .mk-ct{margin:28px 0 4px;background:#fff;border:1px solid var(--mk-line);border-radius:18px;padding:24px}
 .mk-ct-h{font-size:26px;line-height:1.3;margin:0 0 6px;color:var(--mk-deep)}
@@ -759,6 +759,13 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
 .mk-ct-head i{font-size:24px}
 .mk-ct-grp{display:flex;align-items:center;gap:8px;font-size:19px;margin:16px 0 4px;color:var(--mk-cat-2-ink)}
 .mk-ct-col.no .mk-ct-grp{color:var(--mk-brand-ink)}
+/* 上下兩段（2026-12-21 用家）：每段一個主題（資產／每月入息），段內左「要計」右「不用計」，相關嘅嘢並排 */
+.mk-ct-sec{margin-top:20px}
+.mk-ct-sec+.mk-ct-sec{margin-top:28px;padding-top:22px;border-top:2px solid var(--mk-line)}
+.mk-ct-sec-h{display:flex;align-items:center;gap:10px;font-size:22px;line-height:1.35;margin:0 0 10px;color:var(--mk-deep)}
+.mk-ct-sec-h i{font-size:22px}
+.mk-ct-sec-h small{font-size:16px;font-weight:400;color:var(--mk-muted)}
+.mk-ct-col .mk-ct-none{padding:10px 0;font-size:17px;color:var(--mk-muted)}
 .mk-ct-col ul{list-style:none;margin:0;padding:0}
 .mk-ct-col li{padding:10px 0;border-top:1px solid var(--mk-line)}
 .mk-ct-col.no li{border-top-color:#CDEBDA}
@@ -769,7 +776,7 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
 .mk-ct-warn{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--mk-warn-soft);border-left:4px solid #D99A00;font-size:17px;line-height:1.6;color:var(--mk-ink)}
 .mk-ct-more{margin:16px 0 0;font-size:17px} .mk-ct-more a{font-weight:700}
 .mk-ct-jump{display:none;gap:10px;margin:0 0 14px}
-.mk-ct-jump a{flex:1;display:block;text-align:center;min-height:48px;padding:12px;border-radius:12px;font-size:18px;font-weight:700;text-decoration:none;border:2px solid}
+.mk-ct-jump a{flex:1;display:block;text-align:center;min-height:48px;padding:12px;border-radius:12px;font-size:18px;font-weight:700;text-decoration:none;border:2px solid var(--mk-deep);color:var(--mk-deep);background:#fff}
 .mk-ct-jump a.yes{color:var(--mk-cat-2-ink);border-color:var(--mk-cat-2);background:#fff}
 .mk-ct-jump a.no{color:var(--mk-brand-ink);border-color:var(--mk-brand);background:var(--mk-brand-soft)}
 .mk-ct-seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
@@ -809,6 +816,7 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
   .mk-ct-grid{grid-template-columns:1fr 1fr!important;gap:10px}
   .mk-ct-head{font-size:13pt;padding:6px 12px;margin-bottom:0}
   .mk-ct-grp,.mk-ctx-grp{font-size:11pt;margin:8px 0 2px}
+  .mk-ct-sec{margin-top:8px;break-inside:auto} .mk-ct-sec+.mk-ct-sec{padding-top:6px;margin-top:8px} .mk-ct-sec-h{font-size:12pt;margin:0 0 4px}
   .mk-ct-col li{padding:2px 0;break-inside:avoid}
   .mk-ct-col li b,.mk-ctx-row>div:first-child b{font-size:10pt;line-height:1.3} .mk-ct-col li span,.mk-ctx-row>div:first-child span,.mk-ctx-c em{font-size:9pt;line-height:1.35;margin-top:0}
   .mk-ct-tag{font-size:8pt}
@@ -1125,20 +1133,19 @@ details.more[open] .m-o{display:inline}
   <div class="mk-ct" id="counts">
     <h2 class="mk-ct-h">甚麼要計、甚麼不用計？</h2>
     <p class="mk-ct-sub">橙色是要計的，綠色是不用計或可以扣除的。<b>全戶一起計</b>：申請表上所有家庭成員的入息和資產加起來。標明「申請時」或「富戶申報」的項目，只適用於那一種情況。</p>
-    <div class="mk-ct-jump mk-no-print"><a href="#ct-yes" class="yes">要計 ↓</a><a href="#ct-no" class="no">不用計 ↓</a></div>
-    <div class="mk-ct-grid">
-      <div class="mk-ct-col yes" id="ct-yes">
-        <div class="mk-ct-head"><i class="mk-ic-calculator" aria-hidden="true"></i>要計</div>
-        <h3 class="mk-ct-grp"><i class="mk-ic-building-bank" aria-hidden="true"></i>資產（全戶加起來的總值）</h3>
-        <ul><li><b>銀行存款</b><span>所有戶口的結餘，不論金額都要計；聯名戶口按人數平分。</span></li><li><b>現金</b><span>手持現金 $5,000 以上要計，包括電子錢包。</span></li><li><b>股票、基金、債券、黃金</b><span>按市值計，衍生工具也計。</span></li><li><b>儲蓄或投資保險</b><span>保單的現金價值要計。</span></li><li><b>強積金、公積金</b><span>已提取或可以隨時提取的部分。</span></li><li><b>已收取的一筆過退休金 <span class="mk-ct-tag">申請時</span></b><span>當存款計，不可以扣除。</span></li><li><b>借給別人的錢</b><span>借出而未收回的款項。</span></li><li><b>車輛、牌照、生意</b><span>車輛、的士或小巴牌照、生意或公司的權益。</span></li><li><b>非住宅物業、香港以外的物業</b><span>車位、舖位、土地，以及內地或海外的物業，扣除按揭後計。</span></li></ul>
-        <h3 class="mk-ct-grp"><i class="mk-ic-wallet" aria-hidden="true"></i>每月入息（全戶加起來）</h3>
-        <ul><li><b>工資、津貼、超時補薪、佣金</b><span>兼職、散工也計。</span></li><li><b>花紅、雙糧</b><span>按 12 個月平均計入每月入息。</span></li><li><b>自僱或生意收入</b><span>可扣經營開支，虧損不可以扣減。</span></li><li><b>租金收入</b><span>扣除差餉、地租後，再扣 20% 開支；香港以外的物業也計。</span></li><li><b>利息、股息、保險紅利、年金</b><span>派發到手的金額要計入息。</span></li><li><b>親友資助、贍養費、長俸、綜援</b><span>子女或親友每月給的錢也計。</span></li><li><b>僱主提供的宿舍</b><span>以入息的 10% 計。</span></li><li><b>自願性強積金供款、債務、分期還款</b><span>不可以扣除，照計入息。</span></li></ul>
+    <div class="mk-ct-jump mk-no-print"><a href="#ct-ast">資產 ↓</a><a href="#ct-inc">入息 ↓</a></div>
+    <div class="mk-ct-sec" id="ct-ast">
+      <h3 class="mk-ct-sec-h"><i class="mk-ic-building-bank" aria-hidden="true"></i>資產<small>全戶加起來的總值</small></h3>
+      <div class="mk-ct-grid">
+        <div class="mk-ct-col yes"><div class="mk-ct-head"><i class="mk-ic-calculator" aria-hidden="true"></i>要計</div><ul><li><b>銀行存款</b><span>所有戶口的結餘，不論金額都要計；聯名戶口按人數平分。</span></li><li><b>現金</b><span>手持現金 $5,000 以上要計，包括電子錢包。</span></li><li><b>股票、基金、債券、黃金</b><span>按市值計，衍生工具也計。</span></li><li><b>儲蓄或投資保險</b><span>保單的現金價值要計。</span></li><li><b>強積金、公積金</b><span>已提取或可以隨時提取的部分。</span></li><li><b>已收取的一筆過退休金 <span class="mk-ct-tag">申請時</span></b><span>當存款計，不可以扣除。</span></li><li><b>借給別人的錢</b><span>借出而未收回的款項。</span></li><li><b>車輛、牌照、生意</b><span>車輛、的士或小巴牌照、生意或公司的權益。</span></li><li><b>非住宅物業、香港以外的物業</b><span>車位、舖位、土地，以及內地或海外的物業，扣除按揭後計。</span></li></ul></div>
+        <div class="mk-ct-col no"><div class="mk-ct-head"><i class="mk-ic-circle-check" aria-hidden="true"></i>不用計</div><p class="mk-ct-none">沒有。</p><h4 class="mk-ct-grp">可以扣除</h4><ul><li><b>因意外喪失工作能力的一筆過賠償</b><span>從資產扣除。</span></li><li><b>一筆過退休金、賠償 <span class="mk-ct-tag">富戶申報</span></b><span>已收取的強積金、公積金、長俸，以及家人離世、危疾、意外的一筆過賠償，可以從資產扣除。</span></li></ul></div>
       </div>
-      <div class="mk-ct-col no" id="ct-no">
-        <div class="mk-ct-head"><i class="mk-ic-circle-check" aria-hidden="true"></i>不用計</div>
-        <ul><li><b>長者生活津貼、高齡津貼（生果金）</b><span>不計入息。</span></li><li><b>傷殘津貼</b><span>不計入息。</span></li><li><b>在職家庭津貼</b><span>不計入息。</span></li></ul>
-        <h3 class="mk-ct-grp"><i class="mk-ic-circle-check" aria-hidden="true"></i>可以扣除</h3>
-        <ul><li><b>強制性強積金供款</b><span>從入息扣除（設上限）；認可職業退休計劃供款也可以。</span></li><li><b>按法庭命令支付的贍養費</b><span>從入息扣除。</span></li><li><b>因意外喪失工作能力的一筆過賠償</b><span>從資產扣除。</span></li><li><b>一筆過退休金、賠償 <span class="mk-ct-tag">富戶申報</span></b><span>已收取的強積金、公積金、長俸，以及家人離世、危疾、意外的一筆過賠償，可以從資產扣除。</span></li></ul>
+    </div>
+    <div class="mk-ct-sec" id="ct-inc">
+      <h3 class="mk-ct-sec-h"><i class="mk-ic-wallet" aria-hidden="true"></i>每月入息<small>全戶加起來</small></h3>
+      <div class="mk-ct-grid">
+        <div class="mk-ct-col yes"><div class="mk-ct-head"><i class="mk-ic-calculator" aria-hidden="true"></i>要計</div><ul><li><b>工資、津貼、超時補薪、佣金</b><span>兼職、散工也計。</span></li><li><b>花紅、雙糧</b><span>按 12 個月平均計入每月入息。</span></li><li><b>自僱或生意收入</b><span>可扣經營開支，虧損不可以扣減。</span></li><li><b>租金收入</b><span>扣除差餉、地租後，再扣 20% 開支；香港以外的物業也計。</span></li><li><b>利息、股息、保險紅利、年金</b><span>派發到手的金額要計入息。</span></li><li><b>親友資助、贍養費、長俸、綜援</b><span>子女或親友每月給的錢也計。</span></li><li><b>僱主提供的宿舍</b><span>以入息的 10% 計。</span></li><li><b>自願性強積金供款、債務、分期還款</b><span>不可以扣除，照計入息。</span></li></ul></div>
+        <div class="mk-ct-col no"><div class="mk-ct-head"><i class="mk-ic-circle-check" aria-hidden="true"></i>不用計</div><ul><li><b>長者生活津貼、高齡津貼（生果金）</b><span>不計入息。</span></li><li><b>傷殘津貼</b><span>不計入息。</span></li><li><b>在職家庭津貼</b><span>不計入息。</span></li></ul><h4 class="mk-ct-grp">可以扣除</h4><ul><li><b>強制性強積金供款</b><span>從入息扣除（設上限）；認可職業退休計劃供款也可以。</span></li><li><b>按法庭命令支付的贍養費</b><span>從入息扣除。</span></li></ul></div>
       </div>
     </div>
     <p class="mk-ct-warn"><b>香港住宅物業：</b>申請時，所有家庭成員都不可以擁有任何香港住宅物業；已住公屋的家庭擁有，須遷出。</p>
