@@ -1263,7 +1263,7 @@ details.more[open] .m-o{display:inline}
     </table>
   </div>
   </details>
-  <p class="tnote">2026 年 4 月 1 日起生效，入息限額平均上調 2.8%，資產限額平均上調 1.4%。全長者家庭指所有成員年滿 60 歲，資產限額為一般家庭的兩倍。入息上限是指<mark>已扣除強制性強積金供款後</mark>的數字；如以未扣強積金的入息計，可參考括號內數字。入息計算方法見「<a href="#declare">申報要求</a>」。</p>
+  <p class="tnote">2026 年 4 月 1 日起生效，入息限額平均上調 2.8%，資產限額平均上調 1.4%。全長者家庭指所有成員年滿 60 歲，資產限額為一般家庭的兩倍。入息上限是指<mark>已扣除強制性強積金供款後</mark>的數字；如以未扣強積金的入息計，可參考括號內數字。<span class="mk-nb">入息計算方法見「<a href="#declare">申報要求</a>」。</span></p>
 </section>
 
 <!-- TYPES -->
@@ -1341,7 +1341,7 @@ details.more[open] .m-o{display:inline}
         <tr><td>沒有固定僱主</td><td>過去 <b>12 個曆月</b>平均（受僱不足 12 個月以實際期間計）。</td><td>過去 12 個月平均。</td></tr>
         <tr><td>自僱人士</td><td>連續自僱期間平均，最多計 <b>12 個曆月</b>；可扣經營開支，虧損不可扣減。</td><td>最近一年損益表的每月平均淨利。虧損只可在該成員個人入息中扣除。</td></tr>
         <tr><td>物業租金收入</td><td>過去 <b>6 個曆月</b>平均，扣差餉、地租後再扣 20% 開支。空置或自住以應課差餉租值計算。</td><td>申報月的租金，扣差餉、地租後再扣 20%。空置或自住以應課差餉租值計算。</td></tr>
-        <tr><td>利息、股息、保險紅利</td><td>過去 6 個曆月平均；儲蓄或投資保險以過去 12 個月平均。</td><td>申報月之前 12 個月的總額 ÷ 12。</td></tr>
+        <tr><td>利息、股息、保險紅利</td><td>過去 6 個曆月平均；保險計劃的紅利、利息及年金以過去 12 個月平均。</td><td>申報月之前 12 個月的總額 ÷ 12。</td></tr>
         <tr><td>其他收入<small>親友資助、贍養費、長俸、綜援等</small></td><td>過去 6 個曆月平均；固定每月長俸或綜援以最後一個完整曆月計。</td><td>申報月收到的金額。</td></tr>
         <tr><td>資產估值日</td><td>簽署當日的<b>前一日</b>。外幣以前一日收市匯率換算。</td><td><b>4 月 30 日或 10 月 31 日</b>（按所屬周期）。外幣以當日收市匯率換算。</td></tr>
         <tr><td>證明文件</td><td>僱員須交僱主簽署、<mark>3 個月內發出</mark>的薪金證明書（HD527C）；其他收入及資產按情況填寫指定聲明書。</td><td>一般毋須隨表附上，但須<mark>保存所有正本</mark>，房屋署抽查或要求時須提供。</td></tr>
@@ -1367,7 +1367,7 @@ details.more[open] .m-o{display:inline}
   </div>
 
   </div>
-  <div class="note alert" style="margin-top:16px"><p><span class="nt">資金來源及去向同樣要交代得清楚</span>資產雖然只看某一日，但<span class="key">借給他人的款項、儲蓄保單的價值都屬於資產</span>。房屋署抽查時可要求提供銀行及保單紀錄，申報前大額資金的轉移可能被追問。為符合限額而隱瞞或虛報，屬<span class="key">虛假陳述，最高罰款 $50,000 及監禁 6 個月</span>，檢控時限為犯案後 6 年。</p></div>
+  <div class="note alert" style="margin-top:16px"><p><span class="nt">資金來源及去向同樣要交代得清楚</span>資產雖然只看某一日，但<span class="key">借給他人的款項、有現金價值保險的保單價值都屬於資產</span>。房屋署抽查時可要求提供銀行及保單紀錄，申報前大額資金的轉移可能被追問。為符合限額而隱瞞或虛報，屬<span class="key">虛假陳述，最高罰款 $50,000 及監禁 6 個月</span>，檢控時限為犯案後 6 年。</p></div>
 
   <p class="counts-jump mk-no-print">甚麼要計入入息和資產、甚麼可以扣除，請看速查下面的<a href="#counts">「要計」與「不用計」一覽</a>。</p>
 
@@ -1405,7 +1405,7 @@ details.more[open] .m-o{display:inline}
       <div class="form">
         <div class="field"><label for="a_n">家庭人數</label><select id="a_n"></select></div>
         <div class="field"><label for="a_i">每月家庭總入息（$）</label><input id="a_i" type="number" inputmode="numeric" min="0" placeholder="例如 25000"><div class="hint">扣除強制性強積金供款後</div></div>
-        <div class="field"><label for="a_a">家庭總資產淨值（$）</label><input id="a_a" type="number" inputmode="numeric" min="0" placeholder="例如 300000"><div class="hint">存款、現金、投資、保險現金價值、車輛等</div></div>
+        <div class="field"><label for="a_a">家庭總資產淨值（$）</label><input id="a_a" type="number" inputmode="numeric" min="0" placeholder="例如 300000"><div class="hint">存款、現金、投資、有現金價值的保險、車輛等</div></div>
         <div class="field"><label>其他情況</label><label class="chk"><input type="checkbox" id="a_e"> 所有成員均年滿 60 歲</label><label class="chk"><input type="checkbox" id="a_p"> 有成員擁有香港住宅物業</label></div>
       </div>
       <button class="btn" id="a_go">評估</button>
@@ -1418,7 +1418,7 @@ details.more[open] .m-o{display:inline}
         <div class="field"><label for="b_y">已入住公屋年期</label><select id="b_y"><option value="ge10">已住滿 10 年</option><option value="lt10">未住滿 10 年</option><option value="nl">經「批出新租約」或「租約事務管理」政策獲批（不論年期）</option></select><div class="hint">住滿 10 年才須按富戶政策申報入息及資產</div></div>
         <div class="field"><label for="b_n">戶籍人數</label><select id="b_n"></select></div>
         <div class="field"><label for="b_i">每月家庭總入息（$）</label><input id="b_i" type="number" inputmode="numeric" min="0" placeholder="例如 60000"><div class="hint">全戶成員稅前收入，扣除強制性強積金</div></div>
-        <div class="field"><label for="b_a">家庭總資產淨值（$）</label><input id="b_a" type="number" inputmode="numeric" min="0" placeholder="例如 800000"><div class="hint">存款、現金、投資、保險現金價值、車輛、物業等</div></div>
+        <div class="field"><label for="b_a">家庭總資產淨值（$）</label><input id="b_a" type="number" inputmode="numeric" min="0" placeholder="例如 800000"><div class="hint">存款、現金、投資、有現金價值的保險、車輛、物業等</div></div>
         <div class="field"><label for="b_r">現時每月淨租金（$，選填）</label><input id="b_r" type="number" inputmode="numeric" min="0" placeholder="例如 2500"><div class="hint">填寫後會估算額外租金金額（未計差餉）</div></div>
         <div class="field"><label>其他情況</label>
           <label class="chk"><input type="checkbox" id="b_e"> 全戶獲豁免（全部年滿 60 歲／領綜援／合資格領傷殘津貼）</label>
@@ -1543,7 +1543,7 @@ details.more[open] .m-o{display:inline}
   <div class="grid2">
     <div class="card">
       <div class="tip" style="--tp:var(--blue)"><b>準備申請的家庭</b><span>及早申請，輪候時間由登記日起計。入息接近上限的家庭要留意：加薪、轉工、子女開始工作都會影響審查時是否超標。不固定收入以 6 個月平均計，花紅雙糧以 12 個月攤分。</span></div>
-      <div class="tip" style="--tp:var(--amber-fill)"><b>準備詳細資格審查</b><span>所有銀行戶口不論金額都要申報；儲蓄保險要報現金價值。請僱主預早簽發薪金證明書，須在 3 個月內發出。</span></div>
+      <div class="tip" style="--tp:var(--amber-fill)"><b>準備詳細資格審查</b><span>所有銀行戶口不論金額都要申報；有現金價值的保險要報保單價值。請僱主預早簽發薪金證明書，須在 3 個月內發出。</span></div>
       <div class="tip" style="--tp:var(--purple)"><b>單身人士</b><span>計分制下輪候較長。年屆 45 歲一次加 60 分；與家人組成家庭申請會轉用一般隊伍。</span></div>
     </div>
     <div class="card">
@@ -1570,7 +1570,7 @@ details.more[open] .m-o{display:inline}
   <details><summary><span class="ftag">申報</span>銀行戶口只有幾百元，都要報嗎？</summary><div class="ans"><p>要。所有港幣及外幣戶口不論金額都須如實申報，聯名戶口按持有人數平分。漏報可導致申請被取消。</p></div></details>
   <details><summary><span class="ftag">申報</span>資產以 4 月 30 日（或 10 月 31 日）計，是否只看當日的結餘？</summary><div class="ans"><p>是。資產以申報表列明的<mark>單一日期</mark>計算（4 月周期為 4 月 30 日，10 月周期為 10 月 31 日），看當日所有資產的結餘或價值，<b>不是</b>前半年或前一年的平均數。</p><p>入息則不同，是計一段期間的平均數，兩者要分開看。</p></div></details>
   <details><summary><span class="ftag">申報</span>申報前（例如 3 月）有一大筆錢存入戶口，計不計？</summary><div class="ans"><p class="sub">以下以 4 月周期為例；10 月周期把日期換成 10 月 31 日即可。</p><p>要分兩方面看：</p><p><b>一、這筆錢是否屬入息。</b>如果是花紅、雙糧、佣金、利息或股息，會<mark>攤分到 12 個月計入入息</mark>，即使 4 月 30 日前已用掉亦照計。</p><p><b>二、4 月 30 日是否仍在。</b>如當日仍在戶口或已轉成其他投資、保單，就要按當日價值申報為資產。</p><p>富戶申報時，可從資產中扣除的只限<mark>已收取的一筆過退休金</mark>（強積金、公積金、長俸），以及因工傷、危疾、家人離世等收到的一筆過賠償，須保留證明文件。<span class="key">申請公屋時不設退休金扣除</span>，已收取的退休金要當存款全數申報。如收到的是遺產而當中包括香港住宅物業，則屬「擁有住宅物業」，<span class="key">須遷出</span>。</p></div></details>
-  <details><summary><span class="ftag">申報</span>儲蓄保單退保後，再用這筆錢買另一份儲蓄保單，怎樣申報？</summary><div class="ans"><p>儲蓄或投資保單本身就是<span class="key">須申報的資產</span>，由現金轉成保單，資產並不會因此消失。</p><p class="sub">以下以 4 月周期為例；10 月周期把日期換成 10 月 31 日即可。</p><p>如 3 月退保、4 月 30 日前已買入新保單，申報時須填報<mark>新保單於 4 月 30 日的保單價值</mark>（現金價值，連累積紅利及利息），而不是已繳保費；數字以保險公司提供的資料為準，並須保留退保及新保單文件備查。</p><p>退保前 12 個月內派發的紅利或利息，屬入息，須攤分計入。退保時的終期紅利如何處理，建議向屋邨辦事處確認。退保款不屬可扣除的一筆過退休金或賠償。</p><p class="sub">購買保單應按保障及儲蓄需要決定；如目的是壓低公屋申報的資產數字，有可能被視為虛假陳述。</p></div></details>
+  <details><summary><span class="ftag">申報</span>儲蓄保單退保後，再用這筆錢買另一份儲蓄保單，怎樣申報？</summary><div class="ans"><p>有現金價值的保單本身就是<span class="key">須申報的資產</span>，由現金轉成保單，資產並不會因此消失。</p><p class="sub">以下以 4 月周期為例；10 月周期把日期換成 10 月 31 日即可。</p><p>如 3 月退保、4 月 30 日前已買入新保單，申報時須填報<mark>新保單於 4 月 30 日的保單價值</mark>（現金價值，連累積紅利及利息），而不是已繳保費；數字以保險公司提供的資料為準，並須保留退保及新保單文件備查。</p><p>退保前 12 個月內派發的紅利或利息，屬入息，須攤分計入。退保時的終期紅利如何處理，建議向屋邨辦事處確認。退保款不屬可扣除的一筆過退休金或賠償。</p><p class="sub">購買保單應按保障及儲蓄需要決定；如目的是壓低公屋申報的資產數字，有可能被視為虛假陳述。</p></div></details>
   <details><summary><span class="ftag">申報</span>申報前把錢轉給親友，是否就不用申報？</summary><div class="ans"><p>不一定。<span class="key">借給他人而未收回的款項，屬須申報的資產</span>。房屋署抽查時可要求提供銀行紀錄，申報前的大額轉賬可能被追問去向。</p><p>為符合限額而隱瞞資產，屬虛假陳述：<span class="key">最高罰款 $50,000 及監禁 6 個月</span>，另須補交最高三倍少付租金，房委會亦可終止租約，5 年內不得申請公屋。</p></div></details>
   <details><summary><span class="ftag f2">申請</span>配屋可以拒絕多少次？</summary><div class="ans"><p>一般申請者會逐一獲得最多<b>三次</b>配屋建議。<span class="key">三次都拒絕而沒有房屋署接納的理由，申請會被取消，並要在取消日期一年後才可重新申請</span>，輪候時間亦要重新計算。</p></div></details>
   <details><summary><span class="ftag f2">申請</span>平均輪候 4.4 年，是否代表一定等 4.4 年？</summary><div class="ans"><p>不是。這是截至 2026 年 9 月底、過去 12 個月獲安排上樓（包括傳統公屋及簡約公屋）的一般申請者平均數。只計傳統公屋為 5.3 年；長者一人申請者為 3.2 年（只計傳統公屋為 3.9 年）；非長者一人申請按分數排隊，不適用。實際等候視乎選區、家庭人數及單位供應。</p></div></details>
