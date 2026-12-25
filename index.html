@@ -327,8 +327,10 @@ footer b{color:#fff} footer a{color:#9be3bf} footer .src p{color:#fff!important}
 footer .mk-copy{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#e6f4ec;font-size:13.5px}
 .brand .logo{width:24px;height:24px;flex:none;display:block}
 /* emphasis */
-.key{color:var(--alert);font-weight:600}
-mark{background:linear-gradient(transparent 52%,#ffe17a 52%);color:var(--mk-ink);padding:0 1px;border-radius:2px}
+/* 標準「資訊頁一眼睇到重點」（2026-12-25）：唔用螢光筆；紅色只喺提示框入面，內文重點只係加粗 */
+.key{color:inherit;font-weight:700}
+.note.alert .key,.note.warn .key{color:var(--alert)}
+mark{background:none;color:inherit;font-weight:700;padding:0}
 
 /* structured result */
 .res-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
@@ -865,6 +867,38 @@ tr.mk-you-row>td:first-child{box-shadow:inset 4px 0 0 var(--mk-brand)}
 /* 倍數旁邊嘅金額 */
 .mk-x{display:inline-block;margin-left:4px;font-weight:700;color:var(--mk-brand-ink);white-space:nowrap}
 @media print{.mk-full::details-content{content-visibility:visible;display:block}.mk-full>summary,.mk-you-k a,.mk-you-pick{display:none!important}.mk-you{border-width:1px;padding:6px 10px}.mk-you-v b{font-size:14pt}}
+/* ---- 資訊頁一眼睇到重點（2026-12-25，長篇指南）：答案卡 .mk-ans、並排卡 .mk-paths > .mk-path、相同標籤 .mk-same ---- */
+.mk-ans{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start;background:#fff;border:2px solid var(--mk-brand);border-radius:18px;padding:20px 24px;margin:0 0 22px}
+.mk-ans>.k{grid-column:1/-1;font-size:15px;color:var(--mk-muted)}
+.mk-ans>.k b{color:var(--mk-brand-ink)}
+.mk-ans>.k a{margin-left:10px;white-space:nowrap}
+.mk-ans>.big{font-family:var(--mk-num,"Barlow","Noto Sans HK",sans-serif);font-size:clamp(40px,6vw,60px);font-weight:700;line-height:1;color:var(--mk-deep);font-variant-numeric:tabular-nums}
+.mk-ans>.big small{display:block;font-family:var(--mk-sans,"Noto Sans HK",sans-serif);font-size:15px;font-weight:700;color:var(--mk-muted);margin-top:6px}
+.mk-ans>.say{font-size:clamp(19px,2.2vw,23px);font-weight:700;color:var(--mk-ink);line-height:1.45;margin:2px 0 0}
+.mk-ans>.say em{font-style:normal;color:var(--mk-brand-ink)}
+.mk-ans>.say small{display:block;font-size:15px;font-weight:500;color:var(--mk-muted);margin-top:6px}
+.mk-ans.nobig{grid-template-columns:1fr}
+.mk-same{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding:0;list-style:none}
+.mk-same li{font-size:15px;background:var(--mk-bg);border:1px solid var(--mk-line);border-radius:999px;padding:4px 12px}
+.mk-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:10px}
+.mk-path{--p:var(--mk-brand);--p-ink:var(--mk-brand-ink);background:#fff;border:1px solid var(--mk-line);border-top:6px solid var(--p);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.mk-path.mk-cat-1,.mk-path.mk-cat-2,.mk-path.mk-cat-3,.mk-path.mk-cat-4,.mk-path.mk-cat-5,.mk-path.mk-cat-6,.mk-path.mk-cat-7,.mk-path.mk-cat-8{--p:var(--c);--p-ink:var(--c-ink)}
+.mk-path>.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--mk-brand-ink);color:#fff}
+.mk-path h3{font-size:21px;color:var(--mk-deep);margin:0}
+.mk-path h3 small{display:block;font-size:14px;font-weight:500;color:var(--mk-muted)}
+.mk-path .p-hero{font-family:var(--mk-num,"Barlow","Noto Sans HK",sans-serif);font-size:30px;font-weight:700;color:var(--p-ink);line-height:1.15}
+.mk-path .p-hero small{display:block;font-family:var(--mk-sans,"Noto Sans HK",sans-serif);font-size:14px;color:var(--mk-muted);font-weight:500;margin-top:2px}
+.mk-path dl{margin:0;display:grid;gap:8px}
+.mk-path dl>div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--mk-line);padding-top:8px;font-size:16px}
+.mk-path dt{color:var(--mk-muted);white-space:nowrap}
+.mk-path dd{margin:0;font-weight:700;text-align:right}
+.mk-path dl>div.diff{background:var(--mk-warn-soft);border-top-color:transparent;border-radius:8px;padding:6px 10px;margin:0 -10px}
+.mk-path dl>div.diff dt::after{content:"不同";margin-left:6px;font-size:12px;font-weight:700;color:var(--mk-warn);border:1px solid currentColor;border-radius:999px;padding:0 6px}
+.mk-paths-note{font-size:15px;color:var(--mk-muted);margin:0 0 18px}
+.mk-paths-note b{background:var(--mk-warn-soft);color:var(--mk-warn);padding:0 6px;border-radius:6px}
+@media (max-width:680px){.mk-ans{grid-template-columns:1fr}}
+@media print{.mk-ans,.mk-path{break-inside:avoid}.mk-ans{border-width:1.5pt}}
+
 /* ---- 排版（2026 年 12 月）：唔好有孤字、數字同單位唔拆開（數字同單位嘅不換行空格由 snippets.html 第 10 段「排版」script 處理）---- */
 /* 標題、細標籤：摺行時兩行差唔多長，唔會得一隻字跌落去 */
 h1,h2,h3,h4,h5,figcaption,.mk-kpi-t,.mk-kpi-s,.mk-lead,.lead,.mk-balance{text-wrap:balance}
@@ -1468,6 +1502,8 @@ details.more[open] .m-o{display:inline}
 <section id="review" class="ph c7">
   <div class="sec-head mk-chap"><div class="sec-no">07 審查</div><div><h2>入住後的申報時間表</h2><p class="mk-chap-q">住了公屋之後，入息高了要交多少租？</p><p>申報表每年 4 月及 10 月分批發出，按入住年期決定要報甚麼。</p></div></div>
 
+  <div class="mk-ans" id="ans_wo" aria-live="polite"></div>
+
   <div class="rt">
     <div class="rt-row"><div class="when">入住第 2 至 10 年<small>每兩年一次</small></div>
       <div class="what"><h3>居住情況 ＋ 是否擁有香港住宅物業</h3><p>自 2023 年 10 月起，所有租戶由入住開始每兩年申報。全長者戶只申報居住情況。</p></div></div>
@@ -1498,7 +1534,6 @@ details.more[open] .m-o{display:inline}
   </div>
 
   <h3 class="block">富戶政策：按入息分級收租</h3>
-  <div class="mk-you" id="you_wo" aria-live="polite"></div>
   <p class="sub" style="margin:0 0 10px">「倍」是指<b>公屋入息限額</b>的倍數。右邊的金額已按你揀的人數計好，是全家每月入息。</p>
   <div class="ladder">
     <div class="rung"><div class="lv l1">不超過 2 倍</div><div class="rs"><b>正常租金</b><span class="mk-x" data-wo="0"></span></div></div>
@@ -1813,10 +1848,15 @@ function youRender(t, n){
   $("#you_elig").innerHTML = `<div class="mk-you-k">${k}</div><div class="mk-you-v">
     <div><span>全家每月入息上限</span><b>${f(L[1])}</b><small>已扣強制性強積金供款；未扣約 ${f(L[2])}</small></div>
     <div><span>全家資產上限（加起來的總值）</span><b>${f(L[3] * t.x)}</b><small>${t.x === 2 ? "全部成員 60 歲或以上，是一般家庭的兩倍" : "一般家庭；全部成員 60 歲或以上可加倍"}</small></div></div>`;
-  $("#you_wo").innerHTML = `<div class="mk-you-k">按你揀的人數：<b>${label(n)}</b><a href="#quick">改情況 ↑</a></div><div class="mk-you-v">
-    <div><span>公屋入息限額（即「1 倍」）</span><b>${f(L[1])}</b><small>全家每月入息</small></div>
-    <div><span>正常租金：全家每月入息</span><b>${f(W[1] - 1)}</b><small>或以下（不超過 2 倍）</small></div>
-    <div><span>須遷出：全家每月入息超逾</span><b>${f(W[4])}</b><small>（5 倍）；資產淨值超逾 ${f(W[5])}</small></div></div>`;
+  /* 07 答案卡（標準「資訊頁一眼睇到重點」）：入息高了要交多少租 */
+  $("#ans_wo").innerHTML = t.x === 2
+    ? `<div class="k">按你揀的情況：<b>${t.name || ""}${t.name ? "・" : ""}${label(n)}</b><a href="#quick">改情況 ↑</a></div>
+       <div class="big">豁免<small>富戶申報</small></div>
+       <p class="say">全部成員 <em>60 歲或以上</em>，不用申報入息和資產，照交正常租金。<small>只須每兩年申報居住情況；如果之後加入未滿 60 歲的成員，就要按下面的級數計。</small></p>`
+    : `<div class="k">按你揀的人數：<b>${label(n)}</b><a href="#quick">改情況 ↑</a></div>
+       <div class="big">${f(W[1] - 1)}<small>全家每月入息，或以下</small></div>
+       <p class="say">住滿 10 年後，全家每月入息 <em>${f(W[1] - 1)}</em> 或以下，<em>照交正常租金</em>。<small>超過就按下面級數交 2.5 至 4.5 倍租金；入息超逾 ${f(W[4])}（5 倍）或資產淨值超逾 ${f(W[5])}，須遷出。</small></p>
+       <ul class="mk-same"><li>公屋入息限額（1 倍）：<b>${f(L[1])}</b></li><li>住滿 10 年先要申報入息資產</li></ul>`;
   const X = [`（${label(n)}：${f(W[1] - 1)} 或以下）`, `（${label(n)}：${f(W[1])}–${f(W[2] - 1)}）`, `（${label(n)}：${f(W[2])}–${f(W[3] - 1)}）`, `（${label(n)}：${f(W[3])}–${f(W[4])}）`, `（${label(n)}：${f(W[4])}）`, `（${f(W[5])}）`];
   document.querySelectorAll("[data-wo]").forEach(e => e.textContent = X[+e.dataset.wo]);
   const set = (key, v) => document.querySelectorAll(`[data-you="${key}"]`).forEach(e => e.textContent = v);
