@@ -327,8 +327,10 @@ footer b{color:#fff} footer a{color:#9be3bf} footer .src p{color:#fff!important}
 footer .mk-copy{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#e6f4ec;font-size:13.5px}
 .brand .logo{width:24px;height:24px;flex:none;display:block}
 /* emphasis */
-.key{color:var(--alert);font-weight:600}
-mark{background:linear-gradient(transparent 52%,#ffe17a 52%);color:var(--mk-ink);padding:0 1px;border-radius:2px}
+/* 標準「資訊頁一眼睇到重點」（2026-12-25）：唔用螢光筆；紅色只喺提示框入面，內文重點只係加粗 */
+.key{color:inherit;font-weight:700}
+.note.alert .key,.note.warn .key{color:var(--alert)}
+mark{background:none;color:inherit;font-weight:700;padding:0}
 
 /* structured result */
 .res-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
